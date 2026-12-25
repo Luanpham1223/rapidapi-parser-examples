@@ -10,6 +10,20 @@ Compare saved results and copy Python requests with no setup. Running live reque
 | [ParcelFold · See why 11 kg can bill as 22 kg](https://logan-parser-lab.pages.dev/#parcelfold) | 1,000 | [30,000 for $2.49/month](https://rapidapi.com/GuhujoLihiy/api/parcelfold-shipping-dimensions-extractor/pricing) |
 | [CardSift · Review similar vCard names before a CRM import](https://logan-parser-lab.pages.dev/#cardsift) | 200 | [5,000 for $2.99/month](https://rapidapi.com/GuhujoLihiy/api/cardsift-vcard-to-json-csv-and-duplicate-review/pricing) |
 
+## Test three X12 810 invoice totals
+
+Run [invoice-check.mjs](invoice-check.mjs) with Node.js 20+ and no packages. Two units at $3.75 give a $7.50 subtotal. The examples change only TDS, the invoice amount in cents.
+
+| TDS | Difference | What to check |
+| --- | --- | --- |
+| 750 | $0.00 | Line arithmetic matches |
+| 775 | +$0.25 | Review freight or tax |
+| 700 | −$0.50 | Review allowances or discounts |
+
+`node invoice-check.mjs` previews saved results offline. A difference alone is insufficient to reject an invoice.
+
+For an integration test, [choose an OrderTally plan](https://rapidapi.com/GuhujoLihiy/api/ordertally-x12-850-purchase-order-parser/pricing), set `RAPIDAPI_KEY` in your environment and run `node invoice-check.mjs --live`. This uses three requests and exits with an error if any expected field differs. Keep your key out of source control.
+
 ## Run locally
 
 An EDI purchase order declares **8.00**. Its lines add up to **7.75**. Can your importer catch the difference before it writes the order?
