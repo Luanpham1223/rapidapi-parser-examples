@@ -1,0 +1,276 @@
+{
+  "lotlens": {
+    "host": "lotlens-gs1-barcode-parser.p.rapidapi.com",
+    "path": "/v1/parse",
+    "body": {
+      "code": "(01)09506000134352(17)271231(10)ABC123(21)SN42"
+    },
+    "response": {
+      "ok": true,
+      "format": "hri",
+      "data": {
+        "gtin": "09506000134352",
+        "expiry_date": "2027-12-31",
+        "lot": "ABC123",
+        "serial": "SN42",
+        "days_to_expiry": 30,
+        "expiry_status": "within_30_days"
+      },
+      "elements": [
+        {
+          "ai": "01",
+          "raw": "09506000134352"
+        },
+        {
+          "ai": "17",
+          "raw": "271231"
+        },
+        {
+          "ai": "10",
+          "raw": "ABC123"
+        },
+        {
+          "ai": "21",
+          "raw": "SN42"
+        }
+      ],
+      "warnings": []
+    }
+  },
+  "parcelfold": {
+    "host": "parcelfold-shipping-dimensions-extractor.p.rapidapi.com",
+    "path": "/v1/extract",
+    "body": {
+      "text": "2 cartons 40x30x20 cm, 5kg each"
+    },
+    "response": {
+      "ok": true,
+      "warnings": [],
+      "data": {
+        "quantity": 2,
+        "length_cm": 40,
+        "width_cm": 30,
+        "height_cm": 20,
+        "total_volume_m3": 0.048,
+        "total_weight_kg": 10,
+        "divisor_cm3_per_kg": 5000,
+        "dimensional_weight_kg": 9.6,
+        "estimated_chargeable_kg": 10
+      }
+    }
+  },
+  "cardsift": {
+    "host": "cardsift-vcard-to-json-csv-and-duplicate-review.p.rapidapi.com",
+    "path": "/vcard/v1/process",
+    "body": {
+      "text": "BEGIN:VCARD\nVERSION:4.0\nFN:Avery Chen\nORG:North Lab\nTEL;TYPE=work:tel:+12025550101\nEMAIL:avery@example.org\nEND:VCARD\nBEGIN:VCARD\nVERSION:3.0\nFN:Casey Lin\nTEL:+1 202 555 0101\nEND:VCARD"
+    },
+    "response": {
+      "ok": true,
+      "contacts": [
+        {
+          "name": "Avery Chen",
+          "organization": "North Lab",
+          "title": "",
+          "phones": [
+            "+12025550101"
+          ],
+          "emails": [
+            "avery@example.org"
+          ],
+          "ignored_fields": []
+        },
+        {
+          "name": "Casey Lin",
+          "organization": "",
+          "title": "",
+          "phones": [
+            "+1 202 555 0101"
+          ],
+          "emails": [],
+          "ignored_fields": []
+        }
+      ],
+      "review": [
+        {
+          "rows": [
+            1,
+            2
+          ],
+          "matched_on": [
+            "phone"
+          ],
+          "same_name": false
+        }
+      ],
+      "csv": "\"name\",\"organization\",\"title\",\"emails\",\"phones\"\r\n\"Avery Chen\",\"North Lab\",\"\",\"avery@example.org\",\"'+12025550101\"\r\n\"Casey Lin\",\"\",\"\",\"\",\"'+1 202 555 0101\""
+    }
+  },
+  "boxproof": {
+    "host": "boxproof-iso-6346-container-manifest-checker.p.rapidapi.com",
+    "path": "/container/v1/process",
+    "body": {
+      "text": "CSQU3054383\nCSQU 305438-3\nCSQU0354383\nCSQU305438"
+    },
+    "response": {
+      "ok": true,
+      "rows": [
+        {
+          "line": 1,
+          "code": "CSQU3054383",
+          "owner": "CSQ",
+          "category": "U",
+          "serial": "305438",
+          "valid": true,
+          "issue": null,
+          "expected_digit": 3,
+          "adjacent_swap_candidates": []
+        },
+        {
+          "line": 2,
+          "code": "CSQU3054383",
+          "owner": "CSQ",
+          "category": "U",
+          "serial": "305438",
+          "valid": true,
+          "issue": null,
+          "expected_digit": 3,
+          "adjacent_swap_candidates": []
+        },
+        {
+          "line": 3,
+          "code": "CSQU0354383",
+          "owner": "CSQ",
+          "category": "U",
+          "serial": "035438",
+          "valid": false,
+          "issue": "CHECK_DIGIT",
+          "expected_digit": 7,
+          "adjacent_swap_candidates": [
+            "CSQU3054383",
+            "CSQU0353483",
+            "CSQU0354833"
+          ]
+        },
+        {
+          "line": 4,
+          "code": "CSQU305438",
+          "owner": "CSQ",
+          "category": "U",
+          "serial": "305438",
+          "valid": false,
+          "issue": "MISSING_DIGIT",
+          "expected_digit": 3,
+          "adjacent_swap_candidates": []
+        }
+      ],
+      "valid_count": 2,
+      "duplicates": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "ordertally": {
+    "host": "ordertally-x12-850-purchase-order-parser.p.rapidapi.com",
+    "path": "/edi/v1/process",
+    "body": {
+      "text": "ST*850*0001~BEG*00*SA*PO123**20260401~PO1*1*3*EA*1.25**BP*RED~PO1*2*2*EA*2.00**BP*BLUE~CTT*2~AMT*TT*8.00~SE*7*0001~"
+    },
+    "response": {
+      "ok": true,
+      "order": "PO123",
+      "date": "2026-04-01",
+      "lines": [
+        {
+          "line": "1",
+          "quantity": "3",
+          "unit": "EA",
+          "price": "1.25",
+          "amount": "3.75",
+          "ids": [
+            {
+              "qualifier": "BP",
+              "value": "RED"
+            }
+          ]
+        },
+        {
+          "line": "2",
+          "quantity": "2",
+          "unit": "EA",
+          "price": "2.00",
+          "amount": "4.00",
+          "ids": [
+            {
+              "qualifier": "BP",
+              "value": "BLUE"
+            }
+          ]
+        }
+      ],
+      "subtotal": "7.75",
+      "duplicate_rows": [],
+      "issues": [
+        "TOTAL_DIFFERS"
+      ]
+    }
+  },
+  "cueaudit": {
+    "host": "cueaudit-srt-webvtt-converter-and-reading-speed.p.rapidapi.com",
+    "path": "/subtitle/v1/process",
+    "body": {
+      "text": "1\n00:00:01,000 --> 00:00:03,000\nWelcome aboard.\n\n2\n00:00:02,900 --> 00:00:03,500\nThis line is too fast to read.",
+      "shift_ms": 250,
+      "max_cps": 20
+    },
+    "response": {
+      "ok": true,
+      "count": 2,
+      "issues": [
+        {
+          "cue": 2,
+          "flags": [
+            "OVERLAP_OR_OUT_OF_ORDER",
+            "FAST_READING"
+          ],
+          "cps": 50
+        }
+      ],
+      "transcript": "Welcome aboard. This line is too fast to read.",
+      "srt": "1\n00:00:01,250 --> 00:00:03,250\nWelcome aboard.\n\n2\n00:00:03,150 --> 00:00:03,750\nThis line is too fast to read.",
+      "vtt": "WEBVTT\n\n00:00:01.250 --> 00:00:03.250\nWelcome aboard.\n\n00:00:03.150 --> 00:00:03.750\nThis line is too fast to read."
+    }
+  },
+  "datefence": {
+    "host": "datefence-rrule-recurrence-and-conflict-finder.p.rapidapi.com",
+    "path": "/calendar/v1/process",
+    "body": {
+      "text": "2026-01-05 FREQ=MONTHLY;BYDAY=1MO;COUNT=5",
+      "compare": "2026-01-05 FREQ=MONTHLY;BYDAY=1MO;INTERVAL=2;COUNT=3",
+      "exclude": [
+        "2026-02-02"
+      ]
+    },
+    "response": {
+      "ok": true,
+      "dates": [
+        "2026-01-05",
+        "2026-03-02",
+        "2026-04-06",
+        "2026-05-04"
+      ],
+      "skipped": [
+        "2026-02-02"
+      ],
+      "conflicts": [
+        "2026-01-05",
+        "2026-03-02",
+        "2026-05-04"
+      ],
+      "first_available": "2026-04-06"
+    }
+  }
+}
