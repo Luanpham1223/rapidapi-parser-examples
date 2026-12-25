@@ -2,13 +2,17 @@
 
 ## Try the parsers in your browser
 
-Compare saved results and copy Python requests with no setup. Running live requests requires a RapidAPI subscription.
+Compare 14 saved results and copy Python requests with no setup. To try a live request, open the plan link in the right column, choose BASIC on RapidAPI and paste the JSON into the matching endpoint. Use synthetic data.
 
-| Interactive example | Free requests/month | Higher volume |
+| Interactive example | Free requests/month | Plans · BASIC free and optional PRO |
 | --- | ---: | --- |
 | [OrderTally · Catch a $0.25 X12 invoice mismatch](https://logan-parser-lab.pages.dev/#ordertally) | 200 | [5,000 for $2.99/month](https://rapidapi.com/GuhujoLihiy/api/ordertally-x12-850-purchase-order-parser/pricing) |
 | [ParcelFold · See why 11 kg can bill as 22 kg](https://logan-parser-lab.pages.dev/#parcelfold) | 1,000 | [30,000 for $2.49/month](https://rapidapi.com/GuhujoLihiy/api/parcelfold-shipping-dimensions-extractor/pricing) |
 | [CardSift · Review similar vCard names before a CRM import](https://logan-parser-lab.pages.dev/#cardsift) | 200 | [5,000 for $2.99/month](https://rapidapi.com/GuhujoLihiy/api/cardsift-vcard-to-json-csv-and-duplicate-review/pricing) |
+| [LotLens · Distinguish GS1 lot (10) from serial (21)](https://logan-parser-lab.pages.dev/#lotlens) | 1,000 | [50,000 for $1.99/month](https://rapidapi.com/GuhujoLihiy/api/lotlens-gs1-barcode-parser/pricing) |
+| [BoxProof · Find duplicate ISO 6346 container IDs](https://logan-parser-lab.pages.dev/#boxproof) | 1,000 | [30,000 for $2.49/month](https://rapidapi.com/GuhujoLihiy/api/boxproof-iso-6346-container-manifest-checker/pricing) |
+| [CueAudit · Check subtitle overlap and reading speed](https://logan-parser-lab.pages.dev/#cueaudit) | 300 | [10,000 for $1.99/month](https://rapidapi.com/GuhujoLihiy/api/cueaudit-srt-webvtt-converter-and-reading-speed/pricing) |
+| [DateFence · Find the first available Monday](https://logan-parser-lab.pages.dev/#datefence) | 500 | [10,000 for $2.99/month](https://rapidapi.com/GuhujoLihiy/api/datefence-rrule-recurrence-and-conflict-finder/pricing) |
 
 ## Test three X12 810 invoice totals
 
