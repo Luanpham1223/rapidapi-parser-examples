@@ -1,0 +1,134 @@
+{
+  "info": {
+    "name": "BoxProof | Logan Pierce",
+    "description": "[Interactive demos](https://logan-pierce-api-tools.pages.dev/) · [Setup guide](https://logan-pierce-api-tools.pages.dev/integrations/)\n\nImport this collection and open a saved response to preview JSON without calling the API. For a live call, subscribe to the selected API on RapidAPI. Create a local environment variable named **rapidapi_key**, mark it sensitive, keep its value private and select that environment. Send one request at a time. Live requests use your plan quota. Each product has a separate subscription. Only send data you have permission to process.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "BoxProof",
+      "description": "Check ISO 6346 digits and spot duplicate rows in a container list.\n\n[Try the demo](https://logan-pierce-api-tools.pages.dev/boxproof/) · [RapidAPI plans](https://rapidapi.com/GuhujoLihiy/api/boxproof-iso-6346-container-manifest-checker/pricing)",
+      "item": [
+        {
+          "name": "BoxProof ISO 6346 Container Manifest Checker",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "https://boxproof-iso-6346-container-manifest-checker.p.rapidapi.com/container/v1/process",
+              "protocol": "https",
+              "host": [
+                "boxproof-iso-6346-container-manifest-checker",
+                "p",
+                "rapidapi",
+                "com"
+              ],
+              "path": [
+                "container",
+                "v1",
+                "process"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-RapidAPI-Host",
+                "value": "boxproof-iso-6346-container-manifest-checker.p.rapidapi.com"
+              },
+              {
+                "key": "X-RapidAPI-Key",
+                "value": "{{rapidapi_key}}"
+              }
+            ],
+            "description": "Set suggest=true to rank fixes by valid manifest matches, then check digit and adjacent swaps. Always verify. One container number per line. Spaces and hyphens are normalized. Only U, J and Z equipment categories are accepted. Check digits and swap candidates do not confirm ownership or real-world registration.\n\nCheck ISO 6346 digits and spot duplicate rows in a container list.\n\n[Try the demo](https://logan-pierce-api-tools.pages.dev/boxproof/) · [RapidAPI plans](https://rapidapi.com/GuhujoLihiy/api/boxproof-iso-6346-container-manifest-checker/pricing)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"CSQU3054383\\nCSQU 305438-3\\nCSQU0354383\\nCSQU305438\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON response\", () => pm.response.to.be.json);",
+                  "pm.test(\"Response fields\", () => pm.expect(pm.response.json()).to.include.all.keys([\"ok\",\"rows\",\"valid_count\",\"duplicates\"]));",
+                  "pm.test(\"Operation succeeded\", () => pm.expect(pm.response.json().ok).to.equal(true));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Sample response",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "https://boxproof-iso-6346-container-manifest-checker.p.rapidapi.com/container/v1/process",
+                  "protocol": "https",
+                  "host": [
+                    "boxproof-iso-6346-container-manifest-checker",
+                    "p",
+                    "rapidapi",
+                    "com"
+                  ],
+                  "path": [
+                    "container",
+                    "v1",
+                    "process"
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-RapidAPI-Host",
+                    "value": "boxproof-iso-6346-container-manifest-checker.p.rapidapi.com"
+                  },
+                  {
+                    "key": "X-RapidAPI-Key",
+                    "value": "{{rapidapi_key}}"
+                  }
+                ],
+                "description": "Set suggest=true to rank fixes by valid manifest matches, then check digit and adjacent swaps. Always verify. One container number per line. Spaces and hyphens are normalized. Only U, J and Z equipment categories are accepted. Check digits and swap candidates do not confirm ownership or real-world registration.\n\nCheck ISO 6346 digits and spot duplicate rows in a container list.\n\n[Try the demo](https://logan-pierce-api-tools.pages.dev/boxproof/) · [RapidAPI plans](https://rapidapi.com/GuhujoLihiy/api/boxproof-iso-6346-container-manifest-checker/pricing)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"text\": \"CSQU3054383\\nCSQU 305438-3\\nCSQU0354383\\nCSQU305438\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"ok\": true,\n  \"rows\": [\n    {\n      \"line\": 1,\n      \"code\": \"CSQU3054383\",\n      \"owner\": \"CSQ\",\n      \"category\": \"U\",\n      \"serial\": \"305438\",\n      \"valid\": true,\n      \"issue\": null,\n      \"expected_digit\": 3,\n      \"adjacent_swap_candidates\": []\n    },\n    {\n      \"line\": 2,\n      \"code\": \"CSQU3054383\",\n      \"owner\": \"CSQ\",\n      \"category\": \"U\",\n      \"serial\": \"305438\",\n      \"valid\": true,\n      \"issue\": null,\n      \"expected_digit\": 3,\n      \"adjacent_swap_candidates\": []\n    },\n    {\n      \"line\": 3,\n      \"code\": \"CSQU0354383\",\n      \"owner\": \"CSQ\",\n      \"category\": \"U\",\n      \"serial\": \"035438\",\n      \"valid\": false,\n      \"issue\": \"CHECK_DIGIT\",\n      \"expected_digit\": 7,\n      \"adjacent_swap_candidates\": [\n        \"CSQU3054383\",\n        \"CSQU0353483\",\n        \"CSQU0354833\"\n      ]\n    },\n    {\n      \"line\": 4,\n      \"code\": \"CSQU305438\",\n      \"owner\": \"CSQ\",\n      \"category\": \"U\",\n      \"serial\": \"305438\",\n      \"valid\": false,\n      \"issue\": \"MISSING_DIGIT\",\n      \"expected_digit\": 3,\n      \"adjacent_swap_candidates\": []\n    }\n  ],\n  \"valid_count\": 2,\n  \"duplicates\": [\n    [\n      1,\n      2\n    ]\n  ]\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,4 +1,10 @@
-# Seven parser examples in Python and JavaScript
+# Logan Pierce API Tools
+
+[Download Postman collections and n8n workflows](https://logan-pierce-api-tools.pages.dev/integrations/) · [Browse the JSON files](./integrations/) · [Try eight browser demos](https://logan-pierce-api-tools.pages.dev/)
+
+Open a saved response in Postman to inspect the JSON without a key. The collection includes 24 requests across eight APIs. For an n8n example, [check the subtotal on an X12 purchase order](./integrations/ordertally.n8n.json). Live requests use your RapidAPI plan quota.
+
+## Seven parser examples in Python and JavaScript
 
 ## Try the parsers in your browser
 

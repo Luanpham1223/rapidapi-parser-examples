@@ -1,0 +1,137 @@
+{
+  "name": "Find the first available recurring meeting date with DateFence",
+  "nodes": [
+    {
+      "id": "6f0c6cb3-c786-4e10-8d4b-9a9cf38b6f62",
+      "name": "Start manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        280
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "c13b279d-95c4-406a-82b8-d3cfab2bc279",
+      "name": "Edit sample",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        280
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"text\": \"2026-01-05 FREQ=MONTHLY;BYDAY=1MO;COUNT=5\",\n  \"compare\": \"2026-01-05 FREQ=MONTHLY;BYDAY=1MO;INTERVAL=2;COUNT=3\",\n  \"exclude\": [\n    \"2026-02-02\"\n  ]\n}",
+        "options": {}
+      }
+    },
+    {
+      "id": "35350da9-3c23-45c4-809d-9d90e4db9bed",
+      "name": "Call DateFence",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        490,
+        280
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://datefence-rrule-recurrence-and-conflict-finder.p.rapidapi.com/calendar/v1/process",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-RapidAPI-Host",
+              "value": "datefence-rrule-recurrence-and-conflict-finder.p.rapidapi.com"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "d07f1aa7-d025-436b-84bc-9bff36c958aa",
+      "name": "Pick an open date",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        760,
+        280
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const r = $json;\nif (!(r.ok || r.success)) throw new Error('Unexpected API response');\nreturn { json: {nextDate:r.first_available??null,conflicts:r.conflicts,skipped:r.skipped} };"
+      }
+    },
+    {
+      "id": "aba2f276-4790-41fe-817b-e0681f140a1f",
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        -30
+      ],
+      "parameters": {
+        "width": 1060,
+        "height": 240,
+        "color": 4,
+        "content": "## Find the first available recurring meeting date\n1. [Try the sample locally](https://logan-pierce-api-tools.pages.dev/datefence/) or [check your RapidAPI plan](https://rapidapi.com/GuhujoLihiy/api/datefence-rrule-recurrence-and-conflict-finder/pricing).\n2. In **Call DateFence**, choose a Header Auth credential named **X-RapidAPI-Key** with your private key as its value. Never paste keys into Edit sample.\n3. Run manually. One live request uses quota. After exclusions and conflicts, the first free date is 2026-04-06."
+      }
+    }
+  ],
+  "connections": {
+    "Start manually": {
+      "main": [
+        [
+          {
+            "node": "Edit sample",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit sample": {
+      "main": [
+        [
+          {
+            "node": "Call DateFence",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call DateFence": {
+      "main": [
+        [
+          {
+            "node": "Pick an open date",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

@@ -1,0 +1,134 @@
+{
+  "info": {
+    "name": "CueAudit | Logan Pierce",
+    "description": "[Interactive demos](https://logan-pierce-api-tools.pages.dev/) · [Setup guide](https://logan-pierce-api-tools.pages.dev/integrations/)\n\nImport this collection and open a saved response to preview JSON without calling the API. For a live call, subscribe to the selected API on RapidAPI. Create a local environment variable named **rapidapi_key**, mark it sensitive, keep its value private and select that environment. Send one request at a time. Live requests use your plan quota. Each product has a separate subscription. Only send data you have permission to process.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "CueAudit",
+      "description": "Find overlapping subtitles and captions that flash by too quickly.\n\n[Try the demo](https://logan-pierce-api-tools.pages.dev/cueaudit/) · [RapidAPI plans](https://rapidapi.com/GuhujoLihiy/api/cueaudit-srt-webvtt-converter-and-reading-speed/pricing)",
+      "item": [
+        {
+          "name": "CueAudit SRT WebVTT Converter and Reading Speed",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "https://cueaudit-srt-webvtt-converter-and-reading-speed.p.rapidapi.com/subtitle/v1/process",
+              "protocol": "https",
+              "host": [
+                "cueaudit-srt-webvtt-converter-and-reading-speed",
+                "p",
+                "rapidapi",
+                "com"
+              ],
+              "path": [
+                "subtitle",
+                "v1",
+                "process"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-RapidAPI-Host",
+                "value": "cueaudit-srt-webvtt-converter-and-reading-speed.p.rapidapi.com"
+              },
+              {
+                "key": "X-RapidAPI-Key",
+                "value": "{{rapidapi_key}}"
+              }
+            ],
+            "description": "Set repair=true to trim overlaps when start times strictly increase. Issues refer to original cues. Accepts ASS Events and simple TTML with timed p elements, styles omitted. Plain SRT or basic WebVTT up to 200 cues. Options shift_ms from -86400000 to 86400000 and max_cps from 1 to 100. Rejects negative output times. Reports lines over 42 characters or more than two lines. Cue IDs, notes and positioning are not retained. Treat caption text as untrusted plain text.\n\nFind overlapping subtitles and captions that flash by too quickly.\n\n[Try the demo](https://logan-pierce-api-tools.pages.dev/cueaudit/) · [RapidAPI plans](https://rapidapi.com/GuhujoLihiy/api/cueaudit-srt-webvtt-converter-and-reading-speed/pricing)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"1\\n00:00:01,000 --> 00:00:03,000\\nWelcome aboard.\\n\\n2\\n00:00:02,900 --> 00:00:03,500\\nThis line is too fast to read.\",\n  \"shift_ms\": 250,\n  \"max_cps\": 20\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON response\", () => pm.response.to.be.json);",
+                  "pm.test(\"Response fields\", () => pm.expect(pm.response.json()).to.include.all.keys([\"ok\",\"count\",\"issues\",\"transcript\",\"srt\",\"vtt\"]));",
+                  "pm.test(\"Operation succeeded\", () => pm.expect(pm.response.json().ok).to.equal(true));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Sample response",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "https://cueaudit-srt-webvtt-converter-and-reading-speed.p.rapidapi.com/subtitle/v1/process",
+                  "protocol": "https",
+                  "host": [
+                    "cueaudit-srt-webvtt-converter-and-reading-speed",
+                    "p",
+                    "rapidapi",
+                    "com"
+                  ],
+                  "path": [
+                    "subtitle",
+                    "v1",
+                    "process"
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-RapidAPI-Host",
+                    "value": "cueaudit-srt-webvtt-converter-and-reading-speed.p.rapidapi.com"
+                  },
+                  {
+                    "key": "X-RapidAPI-Key",
+                    "value": "{{rapidapi_key}}"
+                  }
+                ],
+                "description": "Set repair=true to trim overlaps when start times strictly increase. Issues refer to original cues. Accepts ASS Events and simple TTML with timed p elements, styles omitted. Plain SRT or basic WebVTT up to 200 cues. Options shift_ms from -86400000 to 86400000 and max_cps from 1 to 100. Rejects negative output times. Reports lines over 42 characters or more than two lines. Cue IDs, notes and positioning are not retained. Treat caption text as untrusted plain text.\n\nFind overlapping subtitles and captions that flash by too quickly.\n\n[Try the demo](https://logan-pierce-api-tools.pages.dev/cueaudit/) · [RapidAPI plans](https://rapidapi.com/GuhujoLihiy/api/cueaudit-srt-webvtt-converter-and-reading-speed/pricing)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"text\": \"1\\n00:00:01,000 --> 00:00:03,000\\nWelcome aboard.\\n\\n2\\n00:00:02,900 --> 00:00:03,500\\nThis line is too fast to read.\",\n  \"shift_ms\": 250,\n  \"max_cps\": 20\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"ok\": true,\n  \"count\": 2,\n  \"issues\": [\n    {\n      \"cue\": 2,\n      \"flags\": [\n        \"OVERLAP_OR_OUT_OF_ORDER\",\n        \"FAST_READING\"\n      ],\n      \"cps\": 50\n    }\n  ],\n  \"transcript\": \"Welcome aboard. This line is too fast to read.\",\n  \"srt\": \"1\\n00:00:01,250 --> 00:00:03,250\\nWelcome aboard.\\n\\n2\\n00:00:03,150 --> 00:00:03,750\\nThis line is too fast to read.\",\n  \"vtt\": \"WEBVTT\\n\\n00:00:01.250 --> 00:00:03.250\\nWelcome aboard.\\n\\n00:00:03.150 --> 00:00:03.750\\nThis line is too fast to read.\"\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

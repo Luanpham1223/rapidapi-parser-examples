@@ -1,0 +1,249 @@
+{
+  "info": {
+    "name": "LotLens | Logan Pierce",
+    "description": "[Interactive demos](https://logan-pierce-api-tools.pages.dev/) · [Setup guide](https://logan-pierce-api-tools.pages.dev/integrations/)\n\nImport this collection and open a saved response to preview JSON without calling the API. For a live call, subscribe to the selected API on RapidAPI. Create a local environment variable named **rapidapi_key**, mark it sensitive, keep its value private and select that environment. Send one request at a time. Live requests use your plan quota. Each product has a separate subscription. Only send data you have permission to process.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "LotLens",
+      "description": "Extract a GTIN, lot number and expiry date from a GS1 scan.\n\n[Try the demo](https://logan-pierce-api-tools.pages.dev/lotlens/) · [RapidAPI plans](https://rapidapi.com/GuhujoLihiy/api/lotlens-gs1-barcode-parser/pricing)",
+      "item": [
+        {
+          "name": "Parse a GS1 barcode string",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "https://lotlens-gs1-barcode-parser.p.rapidapi.com/v1/parse",
+              "protocol": "https",
+              "host": [
+                "lotlens-gs1-barcode-parser",
+                "p",
+                "rapidapi",
+                "com"
+              ],
+              "path": [
+                "v1",
+                "parse"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-RapidAPI-Host",
+                "value": "lotlens-gs1-barcode-parser.p.rapidapi.com"
+              },
+              {
+                "key": "X-RapidAPI-Key",
+                "value": "{{rapidapi_key}}"
+              }
+            ],
+            "description": "Send parenthesized AI notation or raw scanner text. Preserve ASCII 29 as \\u001d after a variable field followed by another AI. Dates use UTC. Accepts uncompressed Digital Link including legacy gtin, lot, ser and exp aliases.\n\nExtract a GTIN, lot number and expiry date from a GS1 scan.\n\n[Try the demo](https://logan-pierce-api-tools.pages.dev/lotlens/) · [RapidAPI plans](https://rapidapi.com/GuhujoLihiy/api/lotlens-gs1-barcode-parser/pricing)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"(01)09506000134352(17)271231(10)ABC123(21)SN42\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON response\", () => pm.response.to.be.json);",
+                  "pm.test(\"Response fields\", () => pm.expect(pm.response.json()).to.include.all.keys([\"ok\",\"format\",\"data\",\"elements\",\"warnings\"]));",
+                  "pm.test(\"Operation succeeded\", () => pm.expect(pm.response.json().ok).to.equal(true));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Sample response",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "https://lotlens-gs1-barcode-parser.p.rapidapi.com/v1/parse",
+                  "protocol": "https",
+                  "host": [
+                    "lotlens-gs1-barcode-parser",
+                    "p",
+                    "rapidapi",
+                    "com"
+                  ],
+                  "path": [
+                    "v1",
+                    "parse"
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-RapidAPI-Host",
+                    "value": "lotlens-gs1-barcode-parser.p.rapidapi.com"
+                  },
+                  {
+                    "key": "X-RapidAPI-Key",
+                    "value": "{{rapidapi_key}}"
+                  }
+                ],
+                "description": "Send parenthesized AI notation or raw scanner text. Preserve ASCII 29 as \\u001d after a variable field followed by another AI. Dates use UTC. Accepts uncompressed Digital Link including legacy gtin, lot, ser and exp aliases.\n\nExtract a GTIN, lot number and expiry date from a GS1 scan.\n\n[Try the demo](https://logan-pierce-api-tools.pages.dev/lotlens/) · [RapidAPI plans](https://rapidapi.com/GuhujoLihiy/api/lotlens-gs1-barcode-parser/pricing)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"code\": \"(01)09506000134352(17)271231(10)ABC123(21)SN42\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"ok\": true,\n  \"format\": \"hri\",\n  \"data\": {\n    \"gtin\": \"09506000134352\",\n    \"expiry_date\": \"2027-12-31\",\n    \"lot\": \"ABC123\",\n    \"serial\": \"SN42\",\n    \"days_to_expiry\": 30,\n    \"expiry_status\": \"within_30_days\"\n  },\n  \"elements\": [\n    {\n      \"ai\": \"01\",\n      \"raw\": \"09506000134352\"\n    },\n    {\n      \"ai\": \"17\",\n      \"raw\": \"271231\"\n    },\n    {\n      \"ai\": \"10\",\n      \"raw\": \"ABC123\"\n    },\n    {\n      \"ai\": \"21\",\n      \"raw\": \"SN42\"\n    }\n  ],\n  \"warnings\": []\n}"
+            }
+          ]
+        },
+        {
+          "name": "Parse up to 20 GS1 strings in order",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "https://lotlens-gs1-barcode-parser.p.rapidapi.com/v1/batch",
+              "protocol": "https",
+              "host": [
+                "lotlens-gs1-barcode-parser",
+                "p",
+                "rapidapi",
+                "com"
+              ],
+              "path": [
+                "v1",
+                "batch"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-RapidAPI-Host",
+                "value": "lotlens-gs1-barcode-parser.p.rapidapi.com"
+              },
+              {
+                "key": "X-RapidAPI-Key",
+                "value": "{{rapidapi_key}}"
+              }
+            ],
+            "description": "Send parenthesized AI notation or raw scanner text. Preserve ASCII 29 as \\u001d after a variable field followed by another AI. Dates use UTC. Accepts uncompressed Digital Link including legacy gtin, lot, ser and exp aliases.\n\nExtract a GTIN, lot number and expiry date from a GS1 scan.\n\n[Try the demo](https://logan-pierce-api-tools.pages.dev/lotlens/) · [RapidAPI plans](https://rapidapi.com/GuhujoLihiy/api/lotlens-gs1-barcode-parser/pricing)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codes\": [\n    \"(01)09506000134352(17)271231(10)ABC123(21)SN42\",\n    \"(17)270230\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON response\", () => pm.response.to.be.json);",
+                  "pm.test(\"Response fields\", () => pm.expect(pm.response.json()).to.include.all.keys([\"accepted\",\"results\"]));",
+                  "pm.test(\"Batch rows\", () => pm.expect(pm.response.json().results).to.be.an(\"array\"));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Sample response",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "https://lotlens-gs1-barcode-parser.p.rapidapi.com/v1/batch",
+                  "protocol": "https",
+                  "host": [
+                    "lotlens-gs1-barcode-parser",
+                    "p",
+                    "rapidapi",
+                    "com"
+                  ],
+                  "path": [
+                    "v1",
+                    "batch"
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-RapidAPI-Host",
+                    "value": "lotlens-gs1-barcode-parser.p.rapidapi.com"
+                  },
+                  {
+                    "key": "X-RapidAPI-Key",
+                    "value": "{{rapidapi_key}}"
+                  }
+                ],
+                "description": "Send parenthesized AI notation or raw scanner text. Preserve ASCII 29 as \\u001d after a variable field followed by another AI. Dates use UTC. Accepts uncompressed Digital Link including legacy gtin, lot, ser and exp aliases.\n\nExtract a GTIN, lot number and expiry date from a GS1 scan.\n\n[Try the demo](https://logan-pierce-api-tools.pages.dev/lotlens/) · [RapidAPI plans](https://rapidapi.com/GuhujoLihiy/api/lotlens-gs1-barcode-parser/pricing)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"codes\": [\n    \"(01)09506000134352(17)271231(10)ABC123(21)SN42\",\n    \"(17)270230\"\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"accepted\": 1,\n  \"results\": [\n    {\n      \"ok\": true,\n      \"format\": \"hri\",\n      \"data\": {\n        \"gtin\": \"09506000134352\",\n        \"expiry_date\": \"2027-12-31\",\n        \"lot\": \"ABC123\",\n        \"serial\": \"SN42\",\n        \"days_to_expiry\": 30,\n        \"expiry_status\": \"within_30_days\"\n      },\n      \"elements\": [\n        {\n          \"ai\": \"01\",\n          \"raw\": \"09506000134352\"\n        },\n        {\n          \"ai\": \"17\",\n          \"raw\": \"271231\"\n        },\n        {\n          \"ai\": \"10\",\n          \"raw\": \"ABC123\"\n        },\n        {\n          \"ai\": \"21\",\n          \"raw\": \"SN42\"\n        }\n      ],\n      \"warnings\": []\n    },\n    {\n      \"ok\": false,\n      \"error\": {\n        \"code\": \"DATE\",\n        \"message\": \"Invalid calendar date\"\n      }\n    }\n  ]\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

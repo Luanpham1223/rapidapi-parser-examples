@@ -1,0 +1,137 @@
+{
+  "name": "Review duplicate container IDs on a manifest with BoxProof",
+  "nodes": [
+    {
+      "id": "372a29e7-5757-4d4b-8739-4a4e83f41944",
+      "name": "Start manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        280
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "6bc8f571-1caf-4c56-840b-fafe4eebee7a",
+      "name": "Edit sample",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        280
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"text\": \"CSQU3054383\\nCSQU 305438-3\\nCSQU0354383\\nCSQU305438\"\n}",
+        "options": {}
+      }
+    },
+    {
+      "id": "d9fc3ef7-a167-41b4-814d-8451c350b040",
+      "name": "Call BoxProof",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        490,
+        280
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://boxproof-iso-6346-container-manifest-checker.p.rapidapi.com/container/v1/process",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-RapidAPI-Host",
+              "value": "boxproof-iso-6346-container-manifest-checker.p.rapidapi.com"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "9b617a19-7364-406e-81f7-36fb24bb332e",
+      "name": "Isolate rows for review",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        760,
+        280
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const r = $json;\nif (!(r.ok || r.success)) throw new Error('Unexpected API response');\nreturn { json: {valid:r.valid_count,duplicates:r.duplicates,invalidRows:r.rows.filter(x=>!x.valid).map(x=>x.line)} };"
+      }
+    },
+    {
+      "id": "c5decb92-391a-4d68-8f71-bfd16b96978f",
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        -30
+      ],
+      "parameters": {
+        "width": 1060,
+        "height": 240,
+        "color": 4,
+        "content": "## Review duplicate container IDs on a manifest\n1. [Try the sample locally](https://logan-pierce-api-tools.pages.dev/boxproof/) or [check your RapidAPI plan](https://rapidapi.com/GuhujoLihiy/api/boxproof-iso-6346-container-manifest-checker/pricing).\n2. In **Call BoxProof**, choose a Header Auth credential named **X-RapidAPI-Key** with your private key as its value. Never paste keys into Edit sample.\n3. Run manually. One live request uses quota. Rows 1 and 2 represent the same container. Check invalid rows before shipment."
+      }
+    }
+  ],
+  "connections": {
+    "Start manually": {
+      "main": [
+        [
+          {
+            "node": "Edit sample",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit sample": {
+      "main": [
+        [
+          {
+            "node": "Call BoxProof",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call BoxProof": {
+      "main": [
+        [
+          {
+            "node": "Isolate rows for review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

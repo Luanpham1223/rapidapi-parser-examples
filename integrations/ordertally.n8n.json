@@ -1,0 +1,137 @@
+{
+  "name": "Reconcile an X12 order before ERP import with OrderTally",
+  "nodes": [
+    {
+      "id": "63f0fab3-de53-4659-8983-a2f99f39ce42",
+      "name": "Start manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        280
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "d91b2573-d7a2-4344-8a58-89881f520e62",
+      "name": "Edit sample",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        280
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"text\": \"ST*850*0001~BEG*00*SA*PO123**20260401~PO1*1*3*EA*1.25**BP*RED~PO1*2*2*EA*2.00**BP*BLUE~CTT*2~AMT*TT*8.00~SE*7*0001~\"\n}",
+        "options": {}
+      }
+    },
+    {
+      "id": "6d7adc0d-e94a-4a1d-834f-8fd4f642354f",
+      "name": "Call OrderTally",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        490,
+        280
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://ordertally-x12-850-purchase-order-parser.p.rapidapi.com/edi/v1/process",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-RapidAPI-Host",
+              "value": "ordertally-x12-850-purchase-order-parser.p.rapidapi.com"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "1e7190ec-369d-4485-83d1-f023c1f34454",
+      "name": "Review the subtotal",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        760,
+        280
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const r = $json;\nif (!(r.ok || r.success)) throw new Error('Unexpected API response');\nreturn { json: {order:r.order,subtotal:r.subtotal,needsReview:r.issues.length>0,issues:r.issues} };"
+      }
+    },
+    {
+      "id": "fc9f7fac-88b9-475c-82eb-de4240c14d1e",
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        -30
+      ],
+      "parameters": {
+        "width": 1060,
+        "height": 240,
+        "color": 4,
+        "content": "## Reconcile an X12 order before ERP import\n1. [Try the sample locally](https://logan-pierce-api-tools.pages.dev/ordertally/) or [check your RapidAPI plan](https://rapidapi.com/GuhujoLihiy/api/ordertally-x12-850-purchase-order-parser/pricing).\n2. In **Call OrderTally**, choose a Header Auth credential named **X-RapidAPI-Key** with your private key as its value. Never paste keys into Edit sample.\n3. Run manually. One live request uses quota. The lines total 7.75. The order declares 8.00, so expect TOTAL_DIFFERS."
+      }
+    }
+  ],
+  "connections": {
+    "Start manually": {
+      "main": [
+        [
+          {
+            "node": "Edit sample",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit sample": {
+      "main": [
+        [
+          {
+            "node": "Call OrderTally",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call OrderTally": {
+      "main": [
+        [
+          {
+            "node": "Review the subtotal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

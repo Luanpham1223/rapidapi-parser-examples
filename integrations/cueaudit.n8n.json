@@ -1,0 +1,137 @@
+{
+  "name": "Check subtitle cues before video delivery with CueAudit",
+  "nodes": [
+    {
+      "id": "13774103-4c5c-4fc7-87eb-aefc3ee59709",
+      "name": "Start manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        280
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "1df72f37-d776-4cba-8691-9c47b1dde7cf",
+      "name": "Edit sample",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        280
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"text\": \"1\\n00:00:01,000 --> 00:00:03,000\\nWelcome aboard.\\n\\n2\\n00:00:02,900 --> 00:00:03,500\\nThis line is too fast to read.\",\n  \"shift_ms\": 250,\n  \"max_cps\": 20\n}",
+        "options": {}
+      }
+    },
+    {
+      "id": "4ffc5132-fa24-4d5c-830f-be0869eafd8e",
+      "name": "Call CueAudit",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        490,
+        280
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://cueaudit-srt-webvtt-converter-and-reading-speed.p.rapidapi.com/subtitle/v1/process",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-RapidAPI-Host",
+              "value": "cueaudit-srt-webvtt-converter-and-reading-speed.p.rapidapi.com"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "1c95dad9-f3ff-4a12-8893-748e4840598f",
+      "name": "Summarize caption issues",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        760,
+        280
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const r = $json;\nif (!(r.ok || r.success)) throw new Error('Unexpected API response');\nreturn { json: {cues:r.count,issues:r.issues,needsReview:r.issues.length>0,transcript:r.transcript} };"
+      }
+    },
+    {
+      "id": "f2b17ba3-180b-4c70-8a10-75abb13d6cfa",
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        -30
+      ],
+      "parameters": {
+        "width": 1060,
+        "height": 240,
+        "color": 4,
+        "content": "## Check subtitle cues before video delivery\n1. [Try the sample locally](https://logan-pierce-api-tools.pages.dev/cueaudit/) or [check your RapidAPI plan](https://rapidapi.com/GuhujoLihiy/api/cueaudit-srt-webvtt-converter-and-reading-speed/pricing).\n2. In **Call CueAudit**, choose a Header Auth credential named **X-RapidAPI-Key** with your private key as its value. Never paste keys into Edit sample.\n3. Run manually. One live request uses quota. Cue 2 overlaps the previous cue and exceeds the reading speed limit."
+      }
+    }
+  ],
+  "connections": {
+    "Start manually": {
+      "main": [
+        [
+          {
+            "node": "Edit sample",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit sample": {
+      "main": [
+        [
+          {
+            "node": "Call CueAudit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call CueAudit": {
+      "main": [
+        [
+          {
+            "node": "Summarize caption issues",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

@@ -1,0 +1,137 @@
+{
+  "name": "Check incoming vCards for shared contact details with CardSift",
+  "nodes": [
+    {
+      "id": "bd51d4c3-493a-402a-80de-0c489810a2dc",
+      "name": "Start manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        280
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "b10b7f71-6b1b-4fe6-8fe8-77d7bee98f84",
+      "name": "Edit sample",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        280
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"text\": \"BEGIN:VCARD\\nVERSION:4.0\\nFN:Avery Chen\\nORG:North Lab\\nTEL;TYPE=work:tel:+12025550101\\nEMAIL:avery@example.org\\nEND:VCARD\\nBEGIN:VCARD\\nVERSION:3.0\\nFN:Casey Lin\\nTEL:+1 202 555 0101\\nEND:VCARD\"\n}",
+        "options": {}
+      }
+    },
+    {
+      "id": "5839a748-29ec-47b1-883d-fb31af3779a8",
+      "name": "Call CardSift",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        490,
+        280
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://cardsift-vcard-to-json-csv-and-duplicate-review.p.rapidapi.com/vcard/v1/process",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-RapidAPI-Host",
+              "value": "cardsift-vcard-to-json-csv-and-duplicate-review.p.rapidapi.com"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "e5b712cd-1e19-42dc-8ebf-8a0825ac2364",
+      "name": "Prepare CRM review",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        760,
+        280
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const r = $json;\nif (!(r.ok || r.success)) throw new Error('Unexpected API response');\nreturn { json: {contacts:r.contacts.length,sharedDetails:r.review,needsReview:r.review.length>0} };"
+      }
+    },
+    {
+      "id": "a606da18-728b-41f0-875c-d34ad1d1bcc1",
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        -30
+      ],
+      "parameters": {
+        "width": 1060,
+        "height": 240,
+        "color": 4,
+        "content": "## Check incoming vCards for shared contact details\n1. [Try the sample locally](https://logan-pierce-api-tools.pages.dev/cardsift/) or [check your RapidAPI plan](https://rapidapi.com/GuhujoLihiy/api/cardsift-vcard-to-json-csv-and-duplicate-review/pricing).\n2. In **Call CardSift**, choose a Header Auth credential named **X-RapidAPI-Key** with your private key as its value. Never paste keys into Edit sample.\n3. Run manually. One live request uses quota. Review the shared phone number before importing. No contacts are merged."
+      }
+    }
+  ],
+  "connections": {
+    "Start manually": {
+      "main": [
+        [
+          {
+            "node": "Edit sample",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit sample": {
+      "main": [
+        [
+          {
+            "node": "Call CardSift",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call CardSift": {
+      "main": [
+        [
+          {
+            "node": "Prepare CRM review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

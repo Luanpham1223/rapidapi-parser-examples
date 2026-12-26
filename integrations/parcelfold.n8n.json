@@ -1,0 +1,137 @@
+{
+  "name": "Estimate billable weight from a packing note with ParcelFold",
+  "nodes": [
+    {
+      "id": "92437249-59e0-4ea9-8e8e-187f71af98ca",
+      "name": "Start manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        280
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "b0f48c01-44b8-48fe-877a-608af4b23795",
+      "name": "Edit sample",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        280
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"text\": \"2 cartons 40x30x20 cm, 5kg each\"\n}",
+        "options": {}
+      }
+    },
+    {
+      "id": "02f698ec-4db5-4336-89b1-1c940465a42a",
+      "name": "Call ParcelFold",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        490,
+        280
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://parcelfold-shipping-dimensions-extractor.p.rapidapi.com/v1/extract",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-RapidAPI-Host",
+              "value": "parcelfold-shipping-dimensions-extractor.p.rapidapi.com"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "80419577-1abd-45a8-881e-d2f173801c27",
+      "name": "Prepare freight quote",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        760,
+        280
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const r = $json;\nif (!(r.ok || r.success)) throw new Error('Unexpected API response');\nreturn { json: {packages:r.data.quantity,actualKg:r.data.total_weight_kg,dimensionalKg:r.data.dimensional_weight_kg,quoteKg:r.data.estimated_chargeable_kg,warnings:r.warnings} };"
+      }
+    },
+    {
+      "id": "ca80ee5a-7336-41b3-8789-0ba497ef8467",
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        -30
+      ],
+      "parameters": {
+        "width": 1060,
+        "height": 240,
+        "color": 4,
+        "content": "## Estimate billable weight from a packing note\n1. [Try the sample locally](https://logan-pierce-api-tools.pages.dev/parcelfold/) or [check your RapidAPI plan](https://rapidapi.com/GuhujoLihiy/api/parcelfold-shipping-dimensions-extractor/pricing).\n2. In **Call ParcelFold**, choose a Header Auth credential named **X-RapidAPI-Key** with your private key as its value. Never paste keys into Edit sample.\n3. Run manually. One live request uses quota. Two 5 kg cartons give an estimated billable weight of 10 kg."
+      }
+    }
+  ],
+  "connections": {
+    "Start manually": {
+      "main": [
+        [
+          {
+            "node": "Edit sample",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit sample": {
+      "main": [
+        [
+          {
+            "node": "Call ParcelFold",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call ParcelFold": {
+      "main": [
+        [
+          {
+            "node": "Prepare freight quote",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

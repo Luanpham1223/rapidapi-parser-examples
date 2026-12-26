@@ -1,0 +1,134 @@
+{
+  "info": {
+    "name": "OrderTally | Logan Pierce",
+    "description": "[Interactive demos](https://logan-pierce-api-tools.pages.dev/) · [Setup guide](https://logan-pierce-api-tools.pages.dev/integrations/)\n\nImport this collection and open a saved response to preview JSON without calling the API. For a live call, subscribe to the selected API on RapidAPI. Create a local environment variable named **rapidapi_key**, mark it sensitive, keep its value private and select that environment. Send one request at a time. Live requests use your plan quota. Each product has a separate subscription. Only send data you have permission to process.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "OrderTally",
+      "description": "Check line items against the declared total in an EDI purchase order.\n\n[Try the demo](https://logan-pierce-api-tools.pages.dev/ordertally/) · [RapidAPI plans](https://rapidapi.com/GuhujoLihiy/api/ordertally-x12-850-purchase-order-parser/pricing)",
+      "item": [
+        {
+          "name": "OrderTally X12 850 Purchase Order Parser",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "https://ordertally-x12-850-purchase-order-parser.p.rapidapi.com/edi/v1/process",
+              "protocol": "https",
+              "host": [
+                "ordertally-x12-850-purchase-order-parser",
+                "p",
+                "rapidapi",
+                "com"
+              ],
+              "path": [
+                "edi",
+                "v1",
+                "process"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-RapidAPI-Host",
+                "value": "ordertally-x12-850-purchase-order-parser.p.rapidapi.com"
+              },
+              {
+                "key": "X-RapidAPI-Key",
+                "value": "{{rapidapi_key}}"
+              }
+            ],
+            "description": "Also accepts a single 810 (BIG, IT1, TDS cents) or 856 (BSN, HL, LIN, SN1). No partner certification. One 850 transaction with ST, BEG, PO1 and SE. Tilde or newline separators without ISA. Per-unit prices only. Up to six fractional digits. Discounts, taxes and allowances are excluded. Review issues before import. This is not a trading partner certification.\n\nCheck line items against the declared total in an EDI purchase order.\n\n[Try the demo](https://logan-pierce-api-tools.pages.dev/ordertally/) · [RapidAPI plans](https://rapidapi.com/GuhujoLihiy/api/ordertally-x12-850-purchase-order-parser/pricing)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"ST*850*0001~BEG*00*SA*PO123**20260401~PO1*1*3*EA*1.25**BP*RED~PO1*2*2*EA*2.00**BP*BLUE~CTT*2~AMT*TT*8.00~SE*7*0001~\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON response\", () => pm.response.to.be.json);",
+                  "pm.test(\"Response fields\", () => pm.expect(pm.response.json()).to.include.all.keys([\"ok\",\"order\",\"date\",\"lines\",\"subtotal\",\"issues\"]));",
+                  "pm.test(\"Operation succeeded\", () => pm.expect(pm.response.json().ok).to.equal(true));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Sample response",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "https://ordertally-x12-850-purchase-order-parser.p.rapidapi.com/edi/v1/process",
+                  "protocol": "https",
+                  "host": [
+                    "ordertally-x12-850-purchase-order-parser",
+                    "p",
+                    "rapidapi",
+                    "com"
+                  ],
+                  "path": [
+                    "edi",
+                    "v1",
+                    "process"
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-RapidAPI-Host",
+                    "value": "ordertally-x12-850-purchase-order-parser.p.rapidapi.com"
+                  },
+                  {
+                    "key": "X-RapidAPI-Key",
+                    "value": "{{rapidapi_key}}"
+                  }
+                ],
+                "description": "Also accepts a single 810 (BIG, IT1, TDS cents) or 856 (BSN, HL, LIN, SN1). No partner certification. One 850 transaction with ST, BEG, PO1 and SE. Tilde or newline separators without ISA. Per-unit prices only. Up to six fractional digits. Discounts, taxes and allowances are excluded. Review issues before import. This is not a trading partner certification.\n\nCheck line items against the declared total in an EDI purchase order.\n\n[Try the demo](https://logan-pierce-api-tools.pages.dev/ordertally/) · [RapidAPI plans](https://rapidapi.com/GuhujoLihiy/api/ordertally-x12-850-purchase-order-parser/pricing)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"text\": \"ST*850*0001~BEG*00*SA*PO123**20260401~PO1*1*3*EA*1.25**BP*RED~PO1*2*2*EA*2.00**BP*BLUE~CTT*2~AMT*TT*8.00~SE*7*0001~\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"ok\": true,\n  \"order\": \"PO123\",\n  \"date\": \"2026-04-01\",\n  \"lines\": [\n    {\n      \"line\": \"1\",\n      \"quantity\": \"3\",\n      \"unit\": \"EA\",\n      \"price\": \"1.25\",\n      \"amount\": \"3.75\",\n      \"ids\": [\n        {\n          \"qualifier\": \"BP\",\n          \"value\": \"RED\"\n        }\n      ]\n    },\n    {\n      \"line\": \"2\",\n      \"quantity\": \"2\",\n      \"unit\": \"EA\",\n      \"price\": \"2.00\",\n      \"amount\": \"4.00\",\n      \"ids\": [\n        {\n          \"qualifier\": \"BP\",\n          \"value\": \"BLUE\"\n        }\n      ]\n    }\n  ],\n  \"subtotal\": \"7.75\",\n  \"duplicate_rows\": [],\n  \"issues\": [\n    \"TOTAL_DIFFERS\"\n  ]\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

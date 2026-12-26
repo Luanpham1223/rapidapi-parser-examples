@@ -1,0 +1,134 @@
+{
+  "info": {
+    "name": "CardSift | Logan Pierce",
+    "description": "[Interactive demos](https://logan-pierce-api-tools.pages.dev/) · [Setup guide](https://logan-pierce-api-tools.pages.dev/integrations/)\n\nImport this collection and open a saved response to preview JSON without calling the API. For a live call, subscribe to the selected API on RapidAPI. Create a local environment variable named **rapidapi_key**, mark it sensitive, keep its value private and select that environment. Send one request at a time. Live requests use your plan quota. Each product has a separate subscription. Only send data you have permission to process.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "CardSift",
+      "description": "Find shared phone numbers and emails before importing contacts.\n\n[Try the demo](https://logan-pierce-api-tools.pages.dev/cardsift/) · [RapidAPI plans](https://rapidapi.com/GuhujoLihiy/api/cardsift-vcard-to-json-csv-and-duplicate-review/pricing)",
+      "item": [
+        {
+          "name": "CardSift vCard to JSON CSV and Duplicate Review",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "https://cardsift-vcard-to-json-csv-and-duplicate-review.p.rapidapi.com/vcard/v1/process",
+              "protocol": "https",
+              "host": [
+                "cardsift-vcard-to-json-csv-and-duplicate-review",
+                "p",
+                "rapidapi",
+                "com"
+              ],
+              "path": [
+                "vcard",
+                "v1",
+                "process"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-RapidAPI-Host",
+                "value": "cardsift-vcard-to-json-csv-and-duplicate-review.p.rapidapi.com"
+              },
+              {
+                "key": "X-RapidAPI-Key",
+                "value": "{{rapidapi_key}}"
+              }
+            ],
+            "description": "Set fuzzy=true to rank up to 100 review pairs by shared fields and name similarity. Scores are heuristics, not probabilities. One or more vCard 3.0 or 4.0 cards. Uses FN or structured N, ORG, TITLE, TEL and EMAIL. Reports ignored fields. Matching uses the first row for each normalized email or phone. Review shared contacts manually. No country inference or automatic merging. No binary attachments or quoted printable decoding.\n\nFind shared phone numbers and emails before importing contacts.\n\n[Try the demo](https://logan-pierce-api-tools.pages.dev/cardsift/) · [RapidAPI plans](https://rapidapi.com/GuhujoLihiy/api/cardsift-vcard-to-json-csv-and-duplicate-review/pricing)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"BEGIN:VCARD\\nVERSION:4.0\\nFN:Avery Chen\\nORG:North Lab\\nTEL;TYPE=work:tel:+12025550101\\nEMAIL:avery@example.org\\nEND:VCARD\\nBEGIN:VCARD\\nVERSION:3.0\\nFN:Casey Lin\\nTEL:+1 202 555 0101\\nEND:VCARD\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON response\", () => pm.response.to.be.json);",
+                  "pm.test(\"Response fields\", () => pm.expect(pm.response.json()).to.include.all.keys([\"ok\",\"contacts\",\"review\",\"csv\"]));",
+                  "pm.test(\"Operation succeeded\", () => pm.expect(pm.response.json().ok).to.equal(true));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Sample response",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "https://cardsift-vcard-to-json-csv-and-duplicate-review.p.rapidapi.com/vcard/v1/process",
+                  "protocol": "https",
+                  "host": [
+                    "cardsift-vcard-to-json-csv-and-duplicate-review",
+                    "p",
+                    "rapidapi",
+                    "com"
+                  ],
+                  "path": [
+                    "vcard",
+                    "v1",
+                    "process"
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-RapidAPI-Host",
+                    "value": "cardsift-vcard-to-json-csv-and-duplicate-review.p.rapidapi.com"
+                  },
+                  {
+                    "key": "X-RapidAPI-Key",
+                    "value": "{{rapidapi_key}}"
+                  }
+                ],
+                "description": "Set fuzzy=true to rank up to 100 review pairs by shared fields and name similarity. Scores are heuristics, not probabilities. One or more vCard 3.0 or 4.0 cards. Uses FN or structured N, ORG, TITLE, TEL and EMAIL. Reports ignored fields. Matching uses the first row for each normalized email or phone. Review shared contacts manually. No country inference or automatic merging. No binary attachments or quoted printable decoding.\n\nFind shared phone numbers and emails before importing contacts.\n\n[Try the demo](https://logan-pierce-api-tools.pages.dev/cardsift/) · [RapidAPI plans](https://rapidapi.com/GuhujoLihiy/api/cardsift-vcard-to-json-csv-and-duplicate-review/pricing)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"text\": \"BEGIN:VCARD\\nVERSION:4.0\\nFN:Avery Chen\\nORG:North Lab\\nTEL;TYPE=work:tel:+12025550101\\nEMAIL:avery@example.org\\nEND:VCARD\\nBEGIN:VCARD\\nVERSION:3.0\\nFN:Casey Lin\\nTEL:+1 202 555 0101\\nEND:VCARD\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"ok\": true,\n  \"contacts\": [\n    {\n      \"name\": \"Avery Chen\",\n      \"organization\": \"North Lab\",\n      \"title\": \"\",\n      \"phones\": [\n        \"+12025550101\"\n      ],\n      \"emails\": [\n        \"avery@example.org\"\n      ],\n      \"ignored_fields\": []\n    },\n    {\n      \"name\": \"Casey Lin\",\n      \"organization\": \"\",\n      \"title\": \"\",\n      \"phones\": [\n        \"+1 202 555 0101\"\n      ],\n      \"emails\": [],\n      \"ignored_fields\": []\n    }\n  ],\n  \"review\": [\n    {\n      \"rows\": [\n        1,\n        2\n      ],\n      \"matched_on\": [\n        \"phone\"\n      ],\n      \"same_name\": false\n    }\n  ],\n  \"csv\": \"\\\"name\\\",\\\"organization\\\",\\\"title\\\",\\\"emails\\\",\\\"phones\\\"\\r\\n\\\"Avery Chen\\\",\\\"North Lab\\\",\\\"\\\",\\\"avery@example.org\\\",\\\"'+12025550101\\\"\\r\\n\\\"Casey Lin\\\",\\\"\\\",\\\"\\\",\\\"\\\",\\\"'+1 202 555 0101\\\"\"\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

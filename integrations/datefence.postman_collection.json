@@ -1,0 +1,134 @@
+{
+  "info": {
+    "name": "DateFence | Logan Pierce",
+    "description": "[Interactive demos](https://logan-pierce-api-tools.pages.dev/) · [Setup guide](https://logan-pierce-api-tools.pages.dev/integrations/)\n\nImport this collection and open a saved response to preview JSON without calling the API. For a live call, subscribe to the selected API on RapidAPI. Create a local environment variable named **rapidapi_key**, mark it sensitive, keep its value private and select that environment. Send one request at a time. Live requests use your plan quota. Each product has a separate subscription. Only send data you have permission to process.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "DateFence",
+      "description": "Expand a recurrence rule into dates and apply calendar exceptions.\n\n[Try the demo](https://logan-pierce-api-tools.pages.dev/datefence/) · [RapidAPI plans](https://rapidapi.com/GuhujoLihiy/api/datefence-rrule-recurrence-and-conflict-finder/pricing)",
+      "item": [
+        {
+          "name": "DateFence RRULE Recurrence and Conflict Finder",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "https://datefence-rrule-recurrence-and-conflict-finder.p.rapidapi.com/calendar/v1/process",
+              "protocol": "https",
+              "host": [
+                "datefence-rrule-recurrence-and-conflict-finder",
+                "p",
+                "rapidapi",
+                "com"
+              ],
+              "path": [
+                "calendar",
+                "v1",
+                "process"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-RapidAPI-Host",
+                "value": "datefence-rrule-recurrence-and-conflict-finder.p.rapidapi.com"
+              },
+              {
+                "key": "X-RapidAPI-Key",
+                "value": "{{rapidapi_key}}"
+              }
+            ],
+            "description": "Supports one ICS VEVENT with DTSTART and RRULE, date-only EXDATE, no durations. Optional time (HH:mm), timezone (IANA), compare_time and compare_timezone compare exact starts. Rejects ambiguous or skipped DST times. Default date-only UTC rules. Start must match. Supports DAILY, WEEKLY with weekdays and MONTHLY with ordinal weekday or month day. COUNT 1–60, INTERVAL 1–12, maximum 480 monthly cycles. Optional compare uses the same format. exclude removes dates after expansion. No UNTIL, interval overlap checks or full ICS parsing.\n\nExpand a recurrence rule into dates and apply calendar exceptions.\n\n[Try the demo](https://logan-pierce-api-tools.pages.dev/datefence/) · [RapidAPI plans](https://rapidapi.com/GuhujoLihiy/api/datefence-rrule-recurrence-and-conflict-finder/pricing)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"2026-01-05 FREQ=MONTHLY;BYDAY=1MO;COUNT=5\",\n  \"compare\": \"2026-01-05 FREQ=MONTHLY;BYDAY=1MO;INTERVAL=2;COUNT=3\",\n  \"exclude\": [\n    \"2026-02-02\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON response\", () => pm.response.to.be.json);",
+                  "pm.test(\"Response fields\", () => pm.expect(pm.response.json()).to.include.all.keys([\"ok\",\"dates\"]));",
+                  "pm.test(\"Operation succeeded\", () => pm.expect(pm.response.json().ok).to.equal(true));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Sample response",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "https://datefence-rrule-recurrence-and-conflict-finder.p.rapidapi.com/calendar/v1/process",
+                  "protocol": "https",
+                  "host": [
+                    "datefence-rrule-recurrence-and-conflict-finder",
+                    "p",
+                    "rapidapi",
+                    "com"
+                  ],
+                  "path": [
+                    "calendar",
+                    "v1",
+                    "process"
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-RapidAPI-Host",
+                    "value": "datefence-rrule-recurrence-and-conflict-finder.p.rapidapi.com"
+                  },
+                  {
+                    "key": "X-RapidAPI-Key",
+                    "value": "{{rapidapi_key}}"
+                  }
+                ],
+                "description": "Supports one ICS VEVENT with DTSTART and RRULE, date-only EXDATE, no durations. Optional time (HH:mm), timezone (IANA), compare_time and compare_timezone compare exact starts. Rejects ambiguous or skipped DST times. Default date-only UTC rules. Start must match. Supports DAILY, WEEKLY with weekdays and MONTHLY with ordinal weekday or month day. COUNT 1–60, INTERVAL 1–12, maximum 480 monthly cycles. Optional compare uses the same format. exclude removes dates after expansion. No UNTIL, interval overlap checks or full ICS parsing.\n\nExpand a recurrence rule into dates and apply calendar exceptions.\n\n[Try the demo](https://logan-pierce-api-tools.pages.dev/datefence/) · [RapidAPI plans](https://rapidapi.com/GuhujoLihiy/api/datefence-rrule-recurrence-and-conflict-finder/pricing)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"text\": \"2026-01-05 FREQ=MONTHLY;BYDAY=1MO;COUNT=5\",\n  \"compare\": \"2026-01-05 FREQ=MONTHLY;BYDAY=1MO;INTERVAL=2;COUNT=3\",\n  \"exclude\": [\n    \"2026-02-02\"\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"ok\": true,\n  \"dates\": [\n    \"2026-01-05\",\n    \"2026-03-02\",\n    \"2026-04-06\",\n    \"2026-05-04\"\n  ],\n  \"skipped\": [\n    \"2026-02-02\"\n  ],\n  \"conflicts\": [\n    \"2026-01-05\",\n    \"2026-03-02\",\n    \"2026-05-04\"\n  ],\n  \"first_available\": \"2026-04-06\"\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

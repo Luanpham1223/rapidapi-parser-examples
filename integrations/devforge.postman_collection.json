@@ -1,0 +1,1800 @@
+{
+  "info": {
+    "name": "DevForge | Logan Pierce",
+    "description": "[Interactive demos](https://logan-pierce-api-tools.pages.dev/) · [Setup guide](https://logan-pierce-api-tools.pages.dev/integrations/)\n\nImport this collection and open a saved response to preview JSON without calling the API. For a live call, subscribe to the selected API on RapidAPI. Create a local environment variable named **rapidapi_key**, mark it sensitive, keep its value private and select that environment. Send one request at a time. Live requests use your plan quota. Each product has a separate subscription. Only send data you have permission to process.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "DevForge",
+      "description": "Pull email addresses, phone numbers and URLs out of plain text.\n\n[Try the demo](https://logan-pierce-api-tools.pages.dev/devforge/) · [RapidAPI plans](https://rapidapi.com/GuhujoLihiy/api/devforge-contact-extraction-email-html-seo-and-csv-tools/pricing)",
+      "item": [
+        {
+          "name": "Extract contacts",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "https://devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com/v1/extract/contacts",
+              "protocol": "https",
+              "host": [
+                "devforge-contact-extraction-email-html-seo-and-csv-tools",
+                "p",
+                "rapidapi",
+                "com"
+              ],
+              "path": [
+                "v1",
+                "extract",
+                "contacts"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-RapidAPI-Host",
+                "value": "devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com"
+              },
+              {
+                "key": "X-RapidAPI-Key",
+                "value": "{{rapidapi_key}}"
+              }
+            ],
+            "description": "Unique emails, validated international phones and HTTP links. Set country for local numbers. Up to 4096 characters.\n\nPull email addresses, phone numbers and URLs out of plain text.\n\n[Try the demo](https://logan-pierce-api-tools.pages.dev/devforge/) · [RapidAPI plans](https://rapidapi.com/GuhujoLihiy/api/devforge-contact-extraction-email-html-seo-and-csv-tools/pricing)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"Reach Ada at ada@example.com or +1 202-555-0143. See https://example.com.\",\n  \"country\": \"US\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON response\", () => pm.response.to.be.json);",
+                  "pm.test(\"Response fields\", () => pm.expect(pm.response.json()).to.include.all.keys([\"success\",\"data\"]));",
+                  "pm.test(\"Operation succeeded\", () => pm.expect(pm.response.json().success).to.equal(true));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Sample response",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "https://devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com/v1/extract/contacts",
+                  "protocol": "https",
+                  "host": [
+                    "devforge-contact-extraction-email-html-seo-and-csv-tools",
+                    "p",
+                    "rapidapi",
+                    "com"
+                  ],
+                  "path": [
+                    "v1",
+                    "extract",
+                    "contacts"
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-RapidAPI-Host",
+                    "value": "devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com"
+                  },
+                  {
+                    "key": "X-RapidAPI-Key",
+                    "value": "{{rapidapi_key}}"
+                  }
+                ],
+                "description": "Unique emails, validated international phones and HTTP links. Set country for local numbers. Up to 4096 characters.\n\nPull email addresses, phone numbers and URLs out of plain text.\n\n[Try the demo](https://logan-pierce-api-tools.pages.dev/devforge/) · [RapidAPI plans](https://rapidapi.com/GuhujoLihiy/api/devforge-contact-extraction-email-html-seo-and-csv-tools/pricing)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"text\": \"Reach Ada at ada@example.com or +1 202-555-0143. See https://example.com.\",\n  \"country\": \"US\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"emails\": [\n      \"ada@example.com\"\n    ],\n    \"phones\": [\n      \"+12025550143\"\n    ],\n    \"urls\": [\n      \"https://example.com\"\n    ]\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Extract emails",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "https://devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com/v1/extract/emails",
+              "protocol": "https",
+              "host": [
+                "devforge-contact-extraction-email-html-seo-and-csv-tools",
+                "p",
+                "rapidapi",
+                "com"
+              ],
+              "path": [
+                "v1",
+                "extract",
+                "emails"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-RapidAPI-Host",
+                "value": "devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com"
+              },
+              {
+                "key": "X-RapidAPI-Key",
+                "value": "{{rapidapi_key}}"
+              }
+            ],
+            "description": "Deduplicates case-insensitively. Up to 16384 characters.\n\nPull email addresses, phone numbers and URLs out of plain text.\n\n[Try the demo](https://logan-pierce-api-tools.pages.dev/devforge/) · [RapidAPI plans](https://rapidapi.com/GuhujoLihiy/api/devforge-contact-extraction-email-html-seo-and-csv-tools/pricing)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"Reach Ada at ada@example.com or +1 202-555-0143. See https://example.com.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON response\", () => pm.response.to.be.json);",
+                  "pm.test(\"Response fields\", () => pm.expect(pm.response.json()).to.include.all.keys([\"success\",\"data\"]));",
+                  "pm.test(\"Operation succeeded\", () => pm.expect(pm.response.json().success).to.equal(true));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Sample response",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "https://devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com/v1/extract/emails",
+                  "protocol": "https",
+                  "host": [
+                    "devforge-contact-extraction-email-html-seo-and-csv-tools",
+                    "p",
+                    "rapidapi",
+                    "com"
+                  ],
+                  "path": [
+                    "v1",
+                    "extract",
+                    "emails"
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-RapidAPI-Host",
+                    "value": "devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com"
+                  },
+                  {
+                    "key": "X-RapidAPI-Key",
+                    "value": "{{rapidapi_key}}"
+                  }
+                ],
+                "description": "Deduplicates case-insensitively. Up to 16384 characters.\n\nPull email addresses, phone numbers and URLs out of plain text.\n\n[Try the demo](https://logan-pierce-api-tools.pages.dev/devforge/) · [RapidAPI plans](https://rapidapi.com/GuhujoLihiy/api/devforge-contact-extraction-email-html-seo-and-csv-tools/pricing)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"text\": \"Reach Ada at ada@example.com or +1 202-555-0143. See https://example.com.\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"emails\": [\n      \"ada@example.com\"\n    ]\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Normalize phone numbers",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "https://devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com/v1/extract/phones",
+              "protocol": "https",
+              "host": [
+                "devforge-contact-extraction-email-html-seo-and-csv-tools",
+                "p",
+                "rapidapi",
+                "com"
+              ],
+              "path": [
+                "v1",
+                "extract",
+                "phones"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-RapidAPI-Host",
+                "value": "devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com"
+              },
+              {
+                "key": "X-RapidAPI-Key",
+                "value": "{{rapidapi_key}}"
+              }
+            ],
+            "description": "E.164 numbers. Use a two-letter country for national formats. Up to 4096 characters.\n\nPull email addresses, phone numbers and URLs out of plain text.\n\n[Try the demo](https://logan-pierce-api-tools.pages.dev/devforge/) · [RapidAPI plans](https://rapidapi.com/GuhujoLihiy/api/devforge-contact-extraction-email-html-seo-and-csv-tools/pricing)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"Reach Ada at ada@example.com or +1 202-555-0143. See https://example.com.\",\n  \"country\": \"US\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON response\", () => pm.response.to.be.json);",
+                  "pm.test(\"Response fields\", () => pm.expect(pm.response.json()).to.include.all.keys([\"success\",\"data\"]));",
+                  "pm.test(\"Operation succeeded\", () => pm.expect(pm.response.json().success).to.equal(true));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Sample response",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "https://devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com/v1/extract/phones",
+                  "protocol": "https",
+                  "host": [
+                    "devforge-contact-extraction-email-html-seo-and-csv-tools",
+                    "p",
+                    "rapidapi",
+                    "com"
+                  ],
+                  "path": [
+                    "v1",
+                    "extract",
+                    "phones"
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-RapidAPI-Host",
+                    "value": "devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com"
+                  },
+                  {
+                    "key": "X-RapidAPI-Key",
+                    "value": "{{rapidapi_key}}"
+                  }
+                ],
+                "description": "E.164 numbers. Use a two-letter country for national formats. Up to 4096 characters.\n\nPull email addresses, phone numbers and URLs out of plain text.\n\n[Try the demo](https://logan-pierce-api-tools.pages.dev/devforge/) · [RapidAPI plans](https://rapidapi.com/GuhujoLihiy/api/devforge-contact-extraction-email-html-seo-and-csv-tools/pricing)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"text\": \"Reach Ada at ada@example.com or +1 202-555-0143. See https://example.com.\",\n  \"country\": \"US\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"phones\": [\n      \"+12025550143\"\n    ]\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Check temporary email",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "https://devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com/v1/email/disposable",
+              "protocol": "https",
+              "host": [
+                "devforge-contact-extraction-email-html-seo-and-csv-tools",
+                "p",
+                "rapidapi",
+                "com"
+              ],
+              "path": [
+                "v1",
+                "email",
+                "disposable"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-RapidAPI-Host",
+                "value": "devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com"
+              },
+              {
+                "key": "X-RapidAPI-Key",
+                "value": "{{rapidapi_key}}"
+              }
+            ],
+            "description": "Local list lookup. Send email or emails (1–100). An unlisted address can still be temporary.\n\nPull email addresses, phone numbers and URLs out of plain text.\n\n[Try the demo](https://logan-pierce-api-tools.pages.dev/devforge/) · [RapidAPI plans](https://rapidapi.com/GuhujoLihiy/api/devforge-contact-extraction-email-html-seo-and-csv-tools/pricing)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"emails\": [\n    \"demo@mailinator.com\",\n    \"ada@example.com\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON response\", () => pm.response.to.be.json);",
+                  "pm.test(\"Response fields\", () => pm.expect(pm.response.json()).to.include.all.keys([\"success\",\"data\"]));",
+                  "pm.test(\"Operation succeeded\", () => pm.expect(pm.response.json().success).to.equal(true));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Sample response",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "https://devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com/v1/email/disposable",
+                  "protocol": "https",
+                  "host": [
+                    "devforge-contact-extraction-email-html-seo-and-csv-tools",
+                    "p",
+                    "rapidapi",
+                    "com"
+                  ],
+                  "path": [
+                    "v1",
+                    "email",
+                    "disposable"
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-RapidAPI-Host",
+                    "value": "devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com"
+                  },
+                  {
+                    "key": "X-RapidAPI-Key",
+                    "value": "{{rapidapi_key}}"
+                  }
+                ],
+                "description": "Local list lookup. Send email or emails (1–100). An unlisted address can still be temporary.\n\nPull email addresses, phone numbers and URLs out of plain text.\n\n[Try the demo](https://logan-pierce-api-tools.pages.dev/devforge/) · [RapidAPI plans](https://rapidapi.com/GuhujoLihiy/api/devforge-contact-extraction-email-html-seo-and-csv-tools/pricing)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"emails\": [\n    \"demo@mailinator.com\",\n    \"ada@example.com\"\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"items\": [\n      {\n        \"email\": \"demo@mailinator.com\",\n        \"domain\": \"mailinator.com\",\n        \"valid_syntax\": true,\n        \"is_disposable\": true,\n        \"matched_domain\": \"mailinator.com\"\n      },\n      {\n        \"email\": \"ada@example.com\",\n        \"domain\": \"example.com\",\n        \"valid_syntax\": true,\n        \"is_disposable\": false\n      }\n    ]\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Validate email and MX",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "https://devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com/v1/email/validate",
+              "protocol": "https",
+              "host": [
+                "devforge-contact-extraction-email-html-seo-and-csv-tools",
+                "p",
+                "rapidapi",
+                "com"
+              ],
+              "path": [
+                "v1",
+                "email",
+                "validate"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-RapidAPI-Host",
+                "value": "devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com"
+              },
+              {
+                "key": "X-RapidAPI-Key",
+                "value": "{{rapidapi_key}}"
+              }
+            ],
+            "description": "Syntax and domain mail routing only. Only the domain goes to Cloudflare DNS. No mailbox verification.\n\nPull email addresses, phone numbers and URLs out of plain text.\n\n[Try the demo](https://logan-pierce-api-tools.pages.dev/devforge/) · [RapidAPI plans](https://rapidapi.com/GuhujoLihiy/api/devforge-contact-extraction-email-html-seo-and-csv-tools/pricing)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"test@gmail.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON response\", () => pm.response.to.be.json);",
+                  "pm.test(\"Response fields\", () => pm.expect(pm.response.json()).to.include.all.keys([\"success\",\"data\"]));",
+                  "pm.test(\"Operation succeeded\", () => pm.expect(pm.response.json().success).to.equal(true));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Sample response",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "https://devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com/v1/email/validate",
+                  "protocol": "https",
+                  "host": [
+                    "devforge-contact-extraction-email-html-seo-and-csv-tools",
+                    "p",
+                    "rapidapi",
+                    "com"
+                  ],
+                  "path": [
+                    "v1",
+                    "email",
+                    "validate"
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-RapidAPI-Host",
+                    "value": "devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com"
+                  },
+                  {
+                    "key": "X-RapidAPI-Key",
+                    "value": "{{rapidapi_key}}"
+                  }
+                ],
+                "description": "Syntax and domain mail routing only. Only the domain goes to Cloudflare DNS. No mailbox verification.\n\nPull email addresses, phone numbers and URLs out of plain text.\n\n[Try the demo](https://logan-pierce-api-tools.pages.dev/devforge/) · [RapidAPI plans](https://rapidapi.com/GuhujoLihiy/api/devforge-contact-extraction-email-html-seo-and-csv-tools/pricing)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"test@gmail.com\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"email\": \"test@gmail.com\",\n    \"domain\": \"gmail.com\",\n    \"valid_syntax\": true,\n    \"is_disposable\": false,\n    \"routing\": \"mx\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Convert HTML to Markdown",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "https://devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com/v1/html/markdown",
+              "protocol": "https",
+              "host": [
+                "devforge-contact-extraction-email-html-seo-and-csv-tools",
+                "p",
+                "rapidapi",
+                "com"
+              ],
+              "path": [
+                "v1",
+                "html",
+                "markdown"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-RapidAPI-Host",
+                "value": "devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com"
+              },
+              {
+                "key": "X-RapidAPI-Key",
+                "value": "{{rapidapi_key}}"
+              }
+            ],
+            "description": "Headings, lists, tables, quotes, code and links. Treat the result as untrusted text.\n\nPull email addresses, phone numbers and URLs out of plain text.\n\n[Try the demo](https://logan-pierce-api-tools.pages.dev/devforge/) · [RapidAPI plans](https://rapidapi.com/GuhujoLihiy/api/devforge-contact-extraction-email-html-seo-and-csv-tools/pricing)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"html\": \"<title>Studio</title><meta content=\\\"Notebook\\\" property=\\\"og:title\\\"><meta property=\\\"og:image\\\" content=\\\"https://example.com/book.jpg\\\"><meta name=\\\"description\\\" content=\\\"New arrivals\\\"><h1>Studio</h1><p>Read <strong>more</strong>.</p>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON response\", () => pm.response.to.be.json);",
+                  "pm.test(\"Response fields\", () => pm.expect(pm.response.json()).to.include.all.keys([\"success\",\"data\"]));",
+                  "pm.test(\"Operation succeeded\", () => pm.expect(pm.response.json().success).to.equal(true));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Sample response",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "https://devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com/v1/html/markdown",
+                  "protocol": "https",
+                  "host": [
+                    "devforge-contact-extraction-email-html-seo-and-csv-tools",
+                    "p",
+                    "rapidapi",
+                    "com"
+                  ],
+                  "path": [
+                    "v1",
+                    "html",
+                    "markdown"
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-RapidAPI-Host",
+                    "value": "devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com"
+                  },
+                  {
+                    "key": "X-RapidAPI-Key",
+                    "value": "{{rapidapi_key}}"
+                  }
+                ],
+                "description": "Headings, lists, tables, quotes, code and links. Treat the result as untrusted text.\n\nPull email addresses, phone numbers and URLs out of plain text.\n\n[Try the demo](https://logan-pierce-api-tools.pages.dev/devforge/) · [RapidAPI plans](https://rapidapi.com/GuhujoLihiy/api/devforge-contact-extraction-email-html-seo-and-csv-tools/pricing)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"html\": \"<title>Studio</title><meta content=\\\"Notebook\\\" property=\\\"og:title\\\"><meta property=\\\"og:image\\\" content=\\\"https://example.com/book.jpg\\\"><meta name=\\\"description\\\" content=\\\"New arrivals\\\"><h1>Studio</h1><p>Read <strong>more</strong>.</p>\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"markdown\": \"# Studio\\n\\nRead **more**.\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Extract readable text",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "https://devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com/v1/html/text",
+              "protocol": "https",
+              "host": [
+                "devforge-contact-extraction-email-html-seo-and-csv-tools",
+                "p",
+                "rapidapi",
+                "com"
+              ],
+              "path": [
+                "v1",
+                "html",
+                "text"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-RapidAPI-Host",
+                "value": "devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com"
+              },
+              {
+                "key": "X-RapidAPI-Key",
+                "value": "{{rapidapi_key}}"
+              }
+            ],
+            "description": "Removes scripts, styles, hidden elements and markup.\n\nPull email addresses, phone numbers and URLs out of plain text.\n\n[Try the demo](https://logan-pierce-api-tools.pages.dev/devforge/) · [RapidAPI plans](https://rapidapi.com/GuhujoLihiy/api/devforge-contact-extraction-email-html-seo-and-csv-tools/pricing)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"html\": \"<title>Studio</title><meta content=\\\"Notebook\\\" property=\\\"og:title\\\"><meta property=\\\"og:image\\\" content=\\\"https://example.com/book.jpg\\\"><meta name=\\\"description\\\" content=\\\"New arrivals\\\"><h1>Studio</h1><p>Read <strong>more</strong>.</p>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON response\", () => pm.response.to.be.json);",
+                  "pm.test(\"Response fields\", () => pm.expect(pm.response.json()).to.include.all.keys([\"success\",\"data\"]));",
+                  "pm.test(\"Operation succeeded\", () => pm.expect(pm.response.json().success).to.equal(true));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Sample response",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "https://devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com/v1/html/text",
+                  "protocol": "https",
+                  "host": [
+                    "devforge-contact-extraction-email-html-seo-and-csv-tools",
+                    "p",
+                    "rapidapi",
+                    "com"
+                  ],
+                  "path": [
+                    "v1",
+                    "html",
+                    "text"
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-RapidAPI-Host",
+                    "value": "devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com"
+                  },
+                  {
+                    "key": "X-RapidAPI-Key",
+                    "value": "{{rapidapi_key}}"
+                  }
+                ],
+                "description": "Removes scripts, styles, hidden elements and markup.\n\nPull email addresses, phone numbers and URLs out of plain text.\n\n[Try the demo](https://logan-pierce-api-tools.pages.dev/devforge/) · [RapidAPI plans](https://rapidapi.com/GuhujoLihiy/api/devforge-contact-extraction-email-html-seo-and-csv-tools/pricing)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"html\": \"<title>Studio</title><meta content=\\\"Notebook\\\" property=\\\"og:title\\\"><meta property=\\\"og:image\\\" content=\\\"https://example.com/book.jpg\\\"><meta name=\\\"description\\\" content=\\\"New arrivals\\\"><h1>Studio</h1><p>Read <strong>more</strong>.</p>\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"text\": \"Studio\\n\\nRead more.\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Generate multilingual slugs",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "https://devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com/v1/seo/slug",
+              "protocol": "https",
+              "host": [
+                "devforge-contact-extraction-email-html-seo-and-csv-tools",
+                "p",
+                "rapidapi",
+                "com"
+              ],
+              "path": [
+                "v1",
+                "seo",
+                "slug"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-RapidAPI-Host",
+                "value": "devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com"
+              },
+              {
+                "key": "X-RapidAPI-Key",
+                "value": "{{rapidapi_key}}"
+              }
+            ],
+            "description": "Use text or texts (1–100). Latin accents are folded. Other scripts are preserved.\n\nPull email addresses, phone numbers and URLs out of plain text.\n\n[Try the demo](https://logan-pierce-api-tools.pages.dev/devforge/) · [RapidAPI plans](https://rapidapi.com/GuhujoLihiy/api/devforge-contact-extraction-email-html-seo-and-csv-tools/pricing)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"Cà phê Đà Nẵng & 東京\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON response\", () => pm.response.to.be.json);",
+                  "pm.test(\"Response fields\", () => pm.expect(pm.response.json()).to.include.all.keys([\"success\",\"data\"]));",
+                  "pm.test(\"Operation succeeded\", () => pm.expect(pm.response.json().success).to.equal(true));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Sample response",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "https://devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com/v1/seo/slug",
+                  "protocol": "https",
+                  "host": [
+                    "devforge-contact-extraction-email-html-seo-and-csv-tools",
+                    "p",
+                    "rapidapi",
+                    "com"
+                  ],
+                  "path": [
+                    "v1",
+                    "seo",
+                    "slug"
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-RapidAPI-Host",
+                    "value": "devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com"
+                  },
+                  {
+                    "key": "X-RapidAPI-Key",
+                    "value": "{{rapidapi_key}}"
+                  }
+                ],
+                "description": "Use text or texts (1–100). Latin accents are folded. Other scripts are preserved.\n\nPull email addresses, phone numbers and URLs out of plain text.\n\n[Try the demo](https://logan-pierce-api-tools.pages.dev/devforge/) · [RapidAPI plans](https://rapidapi.com/GuhujoLihiy/api/devforge-contact-extraction-email-html-seo-and-csv-tools/pricing)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"text\": \"Cà phê Đà Nẵng & 東京\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"slug\": \"ca-phe-da-nang-東京\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Inspect SEO metadata",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "https://devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com/v1/seo/meta",
+              "protocol": "https",
+              "host": [
+                "devforge-contact-extraction-email-html-seo-and-csv-tools",
+                "p",
+                "rapidapi",
+                "com"
+              ],
+              "path": [
+                "v1",
+                "seo",
+                "meta"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-RapidAPI-Host",
+                "value": "devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com"
+              },
+              {
+                "key": "X-RapidAPI-Key",
+                "value": "{{rapidapi_key}}"
+              }
+            ],
+            "description": "Send html or a public HTTPS url. Static HTML only. No redirects. URL and query go to the destination.\n\nPull email addresses, phone numbers and URLs out of plain text.\n\n[Try the demo](https://logan-pierce-api-tools.pages.dev/devforge/) · [RapidAPI plans](https://rapidapi.com/GuhujoLihiy/api/devforge-contact-extraction-email-html-seo-and-csv-tools/pricing)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"html\": \"<title>Studio</title><meta content=\\\"Notebook\\\" property=\\\"og:title\\\"><meta property=\\\"og:image\\\" content=\\\"https://example.com/book.jpg\\\"><meta name=\\\"description\\\" content=\\\"New arrivals\\\"><h1>Studio</h1><p>Read <strong>more</strong>.</p>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON response\", () => pm.response.to.be.json);",
+                  "pm.test(\"Response fields\", () => pm.expect(pm.response.json()).to.include.all.keys([\"success\",\"data\"]));",
+                  "pm.test(\"Operation succeeded\", () => pm.expect(pm.response.json().success).to.equal(true));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Sample response",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "https://devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com/v1/seo/meta",
+                  "protocol": "https",
+                  "host": [
+                    "devforge-contact-extraction-email-html-seo-and-csv-tools",
+                    "p",
+                    "rapidapi",
+                    "com"
+                  ],
+                  "path": [
+                    "v1",
+                    "seo",
+                    "meta"
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-RapidAPI-Host",
+                    "value": "devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com"
+                  },
+                  {
+                    "key": "X-RapidAPI-Key",
+                    "value": "{{rapidapi_key}}"
+                  }
+                ],
+                "description": "Send html or a public HTTPS url. Static HTML only. No redirects. URL and query go to the destination.\n\nPull email addresses, phone numbers and URLs out of plain text.\n\n[Try the demo](https://logan-pierce-api-tools.pages.dev/devforge/) · [RapidAPI plans](https://rapidapi.com/GuhujoLihiy/api/devforge-contact-extraction-email-html-seo-and-csv-tools/pricing)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"html\": \"<title>Studio</title><meta content=\\\"Notebook\\\" property=\\\"og:title\\\"><meta property=\\\"og:image\\\" content=\\\"https://example.com/book.jpg\\\"><meta name=\\\"description\\\" content=\\\"New arrivals\\\"><h1>Studio</h1><p>Read <strong>more</strong>.</p>\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"title\": \"Studio\",\n    \"description\": \"New arrivals\",\n    \"canonical\": null,\n    \"language\": null,\n    \"robots\": null,\n    \"missing\": []\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Check Open Graph previews",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "https://devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com/v1/seo/opengraph",
+              "protocol": "https",
+              "host": [
+                "devforge-contact-extraction-email-html-seo-and-csv-tools",
+                "p",
+                "rapidapi",
+                "com"
+              ],
+              "path": [
+                "v1",
+                "seo",
+                "opengraph"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-RapidAPI-Host",
+                "value": "devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com"
+              },
+              {
+                "key": "X-RapidAPI-Key",
+                "value": "{{rapidapi_key}}"
+              }
+            ],
+            "description": "Send html or a public HTTPS url. Reports missing social fields. No redirects.\n\nPull email addresses, phone numbers and URLs out of plain text.\n\n[Try the demo](https://logan-pierce-api-tools.pages.dev/devforge/) · [RapidAPI plans](https://rapidapi.com/GuhujoLihiy/api/devforge-contact-extraction-email-html-seo-and-csv-tools/pricing)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"html\": \"<title>Studio</title><meta content=\\\"Notebook\\\" property=\\\"og:title\\\"><meta property=\\\"og:image\\\" content=\\\"https://example.com/book.jpg\\\"><meta name=\\\"description\\\" content=\\\"New arrivals\\\"><h1>Studio</h1><p>Read <strong>more</strong>.</p>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON response\", () => pm.response.to.be.json);",
+                  "pm.test(\"Response fields\", () => pm.expect(pm.response.json()).to.include.all.keys([\"success\",\"data\"]));",
+                  "pm.test(\"Operation succeeded\", () => pm.expect(pm.response.json().success).to.equal(true));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Sample response",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "https://devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com/v1/seo/opengraph",
+                  "protocol": "https",
+                  "host": [
+                    "devforge-contact-extraction-email-html-seo-and-csv-tools",
+                    "p",
+                    "rapidapi",
+                    "com"
+                  ],
+                  "path": [
+                    "v1",
+                    "seo",
+                    "opengraph"
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-RapidAPI-Host",
+                    "value": "devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com"
+                  },
+                  {
+                    "key": "X-RapidAPI-Key",
+                    "value": "{{rapidapi_key}}"
+                  }
+                ],
+                "description": "Send html or a public HTTPS url. Reports missing social fields. No redirects.\n\nPull email addresses, phone numbers and URLs out of plain text.\n\n[Try the demo](https://logan-pierce-api-tools.pages.dev/devforge/) · [RapidAPI plans](https://rapidapi.com/GuhujoLihiy/api/devforge-contact-extraction-email-html-seo-and-csv-tools/pricing)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"html\": \"<title>Studio</title><meta content=\\\"Notebook\\\" property=\\\"og:title\\\"><meta property=\\\"og:image\\\" content=\\\"https://example.com/book.jpg\\\"><meta name=\\\"description\\\" content=\\\"New arrivals\\\"><h1>Studio</h1><p>Read <strong>more</strong>.</p>\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"title\": \"Notebook\",\n    \"description\": null,\n    \"type\": null,\n    \"site_name\": null,\n    \"url\": null,\n    \"images\": [\n      \"https://example.com/book.jpg\"\n    ],\n    \"twitter_card\": null,\n    \"missing\": [\n      \"og:type\",\n      \"og:url\"\n    ]\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Generate fictional users",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "https://devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com/v1/mock/users",
+              "protocol": "https",
+              "host": [
+                "devforge-contact-extraction-email-html-seo-and-csv-tools",
+                "p",
+                "rapidapi",
+                "com"
+              ],
+              "path": [
+                "v1",
+                "mock",
+                "users"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-RapidAPI-Host",
+                "value": "devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com"
+              },
+              {
+                "key": "X-RapidAPI-Key",
+                "value": "{{rapidapi_key}}"
+              }
+            ],
+            "description": "US, VN, JP, DE, FR, GB, ES, BR, IN or AU. Count 1–100. Optional repeatable integer seed. Phone values are masked.\n\nPull email addresses, phone numbers and URLs out of plain text.\n\n[Try the demo](https://logan-pierce-api-tools.pages.dev/devforge/) · [RapidAPI plans](https://rapidapi.com/GuhujoLihiy/api/devforge-contact-extraction-email-html-seo-and-csv-tools/pricing)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"country\": \"VN\",\n  \"count\": 3,\n  \"seed\": 7\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON response\", () => pm.response.to.be.json);",
+                  "pm.test(\"Response fields\", () => pm.expect(pm.response.json()).to.include.all.keys([\"success\",\"data\"]));",
+                  "pm.test(\"Operation succeeded\", () => pm.expect(pm.response.json().success).to.equal(true));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Sample response",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "https://devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com/v1/mock/users",
+                  "protocol": "https",
+                  "host": [
+                    "devforge-contact-extraction-email-html-seo-and-csv-tools",
+                    "p",
+                    "rapidapi",
+                    "com"
+                  ],
+                  "path": [
+                    "v1",
+                    "mock",
+                    "users"
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-RapidAPI-Host",
+                    "value": "devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com"
+                  },
+                  {
+                    "key": "X-RapidAPI-Key",
+                    "value": "{{rapidapi_key}}"
+                  }
+                ],
+                "description": "US, VN, JP, DE, FR, GB, ES, BR, IN or AU. Count 1–100. Optional repeatable integer seed. Phone values are masked.\n\nPull email addresses, phone numbers and URLs out of plain text.\n\n[Try the demo](https://logan-pierce-api-tools.pages.dev/devforge/) · [RapidAPI plans](https://rapidapi.com/GuhujoLihiy/api/devforge-contact-extraction-email-html-seo-and-csv-tools/pricing)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"country\": \"VN\",\n  \"count\": 3,\n  \"seed\": 7\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"country\": \"VN\",\n    \"seed\": 7,\n    \"items\": [\n      {\n        \"id\": \"VN-7-1\",\n        \"full_name\": \"Đỗ Anh\",\n        \"city\": \"Đà Nẵng\",\n        \"email\": \"vn-7-1@example.com\",\n        \"phone\": \"XXX-XXX-9269\"\n      },\n      {\n        \"id\": \"VN-7-2\",\n        \"full_name\": \"Đỗ Minh\",\n        \"city\": \"Đà Nẵng\",\n        \"email\": \"vn-7-2@example.com\",\n        \"phone\": \"XXX-XXX-0531\"\n      },\n      {\n        \"id\": \"VN-7-3\",\n        \"full_name\": \"Đỗ Minh\",\n        \"city\": \"Cần Thơ\",\n        \"email\": \"vn-7-3@example.com\",\n        \"phone\": \"XXX-XXX-5312\"\n      }\n    ]\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Generate product fixtures",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "https://devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com/v1/mock/products",
+              "protocol": "https",
+              "host": [
+                "devforge-contact-extraction-email-html-seo-and-csv-tools",
+                "p",
+                "rapidapi",
+                "com"
+              ],
+              "path": [
+                "v1",
+                "mock",
+                "products"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-RapidAPI-Host",
+                "value": "devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com"
+              },
+              {
+                "key": "X-RapidAPI-Key",
+                "value": "{{rapidapi_key}}"
+              }
+            ],
+            "description": "Localized product and currency examples. Same country and seed options as mock users.\n\nPull email addresses, phone numbers and URLs out of plain text.\n\n[Try the demo](https://logan-pierce-api-tools.pages.dev/devforge/) · [RapidAPI plans](https://rapidapi.com/GuhujoLihiy/api/devforge-contact-extraction-email-html-seo-and-csv-tools/pricing)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"country\": \"US\",\n  \"count\": 3,\n  \"seed\": 7\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON response\", () => pm.response.to.be.json);",
+                  "pm.test(\"Response fields\", () => pm.expect(pm.response.json()).to.include.all.keys([\"success\",\"data\"]));",
+                  "pm.test(\"Operation succeeded\", () => pm.expect(pm.response.json().success).to.equal(true));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Sample response",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "https://devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com/v1/mock/products",
+                  "protocol": "https",
+                  "host": [
+                    "devforge-contact-extraction-email-html-seo-and-csv-tools",
+                    "p",
+                    "rapidapi",
+                    "com"
+                  ],
+                  "path": [
+                    "v1",
+                    "mock",
+                    "products"
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-RapidAPI-Host",
+                    "value": "devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com"
+                  },
+                  {
+                    "key": "X-RapidAPI-Key",
+                    "value": "{{rapidapi_key}}"
+                  }
+                ],
+                "description": "Localized product and currency examples. Same country and seed options as mock users.\n\nPull email addresses, phone numbers and URLs out of plain text.\n\n[Try the demo](https://logan-pierce-api-tools.pages.dev/devforge/) · [RapidAPI plans](https://rapidapi.com/GuhujoLihiy/api/devforge-contact-extraction-email-html-seo-and-csv-tools/pricing)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"country\": \"US\",\n  \"count\": 3,\n  \"seed\": 7\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"country\": \"US\",\n    \"seed\": 7,\n    \"items\": [\n      {\n        \"sku\": \"US-7-1\",\n        \"name\": \"Notebook 1\",\n        \"currency\": \"USD\",\n        \"price\": 83.21,\n        \"stock\": 61\n      },\n      {\n        \"sku\": \"US-7-2\",\n        \"name\": \"Headphones 2\",\n        \"currency\": \"USD\",\n        \"price\": 5.44,\n        \"stock\": 85\n      },\n      {\n        \"sku\": \"US-7-3\",\n        \"name\": \"Mug 3\",\n        \"currency\": \"USD\",\n        \"price\": 5.77,\n        \"stock\": 6\n      }\n    ]\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Parse CSV to JSON",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "https://devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com/v1/convert/csv-json",
+              "protocol": "https",
+              "host": [
+                "devforge-contact-extraction-email-html-seo-and-csv-tools",
+                "p",
+                "rapidapi",
+                "com"
+              ],
+              "path": [
+                "v1",
+                "convert",
+                "csv-json"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-RapidAPI-Host",
+                "value": "devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com"
+              },
+              {
+                "key": "X-RapidAPI-Key",
+                "value": "{{rapidapi_key}}"
+              }
+            ],
+            "description": "Header required. Up to 100 rows and 50 columns. Use comma, semicolon or tab as delimiter. Preserves leading zeros.\n\nPull email addresses, phone numbers and URLs out of plain text.\n\n[Try the demo](https://logan-pierce-api-tools.pages.dev/devforge/) · [RapidAPI plans](https://rapidapi.com/GuhujoLihiy/api/devforge-contact-extraction-email-html-seo-and-csv-tools/pricing)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"csv\": \"sku,item\\n012,Book\\n013,Pen\",\n  \"delimiter\": \",\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON response\", () => pm.response.to.be.json);",
+                  "pm.test(\"Response fields\", () => pm.expect(pm.response.json()).to.include.all.keys([\"success\",\"data\"]));",
+                  "pm.test(\"Operation succeeded\", () => pm.expect(pm.response.json().success).to.equal(true));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Sample response",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "https://devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com/v1/convert/csv-json",
+                  "protocol": "https",
+                  "host": [
+                    "devforge-contact-extraction-email-html-seo-and-csv-tools",
+                    "p",
+                    "rapidapi",
+                    "com"
+                  ],
+                  "path": [
+                    "v1",
+                    "convert",
+                    "csv-json"
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-RapidAPI-Host",
+                    "value": "devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com"
+                  },
+                  {
+                    "key": "X-RapidAPI-Key",
+                    "value": "{{rapidapi_key}}"
+                  }
+                ],
+                "description": "Header required. Up to 100 rows and 50 columns. Use comma, semicolon or tab as delimiter. Preserves leading zeros.\n\nPull email addresses, phone numbers and URLs out of plain text.\n\n[Try the demo](https://logan-pierce-api-tools.pages.dev/devforge/) · [RapidAPI plans](https://rapidapi.com/GuhujoLihiy/api/devforge-contact-extraction-email-html-seo-and-csv-tools/pricing)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"csv\": \"sku,item\\n012,Book\\n013,Pen\",\n  \"delimiter\": \",\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"rows\": [\n      {\n        \"sku\": \"012\",\n        \"item\": \"Book\"\n      },\n      {\n        \"sku\": \"013\",\n        \"item\": \"Pen\"\n      }\n    ]\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Export JSON to CSV",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "https://devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com/v1/convert/json-csv",
+              "protocol": "https",
+              "host": [
+                "devforge-contact-extraction-email-html-seo-and-csv-tools",
+                "p",
+                "rapidapi",
+                "com"
+              ],
+              "path": [
+                "v1",
+                "convert",
+                "json-csv"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-RapidAPI-Host",
+                "value": "devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com"
+              },
+              {
+                "key": "X-RapidAPI-Key",
+                "value": "{{rapidapi_key}}"
+              }
+            ],
+            "description": "Flat records. Spreadsheet formulas are escaped by default. Up to 100 rows and 50 columns.\n\nPull email addresses, phone numbers and URLs out of plain text.\n\n[Try the demo](https://logan-pierce-api-tools.pages.dev/devforge/) · [RapidAPI plans](https://rapidapi.com/GuhujoLihiy/api/devforge-contact-extraction-email-html-seo-and-csv-tools/pricing)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rows\": [\n    {\n      \"sku\": \"012\",\n      \"item\": \"Book\"\n    },\n    {\n      \"sku\": \"013\",\n      \"item\": \"Pen\"\n    }\n  ],\n  \"delimiter\": \",\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON response\", () => pm.response.to.be.json);",
+                  "pm.test(\"Response fields\", () => pm.expect(pm.response.json()).to.include.all.keys([\"success\",\"data\"]));",
+                  "pm.test(\"Operation succeeded\", () => pm.expect(pm.response.json().success).to.equal(true));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Sample response",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "https://devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com/v1/convert/json-csv",
+                  "protocol": "https",
+                  "host": [
+                    "devforge-contact-extraction-email-html-seo-and-csv-tools",
+                    "p",
+                    "rapidapi",
+                    "com"
+                  ],
+                  "path": [
+                    "v1",
+                    "convert",
+                    "json-csv"
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-RapidAPI-Host",
+                    "value": "devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com"
+                  },
+                  {
+                    "key": "X-RapidAPI-Key",
+                    "value": "{{rapidapi_key}}"
+                  }
+                ],
+                "description": "Flat records. Spreadsheet formulas are escaped by default. Up to 100 rows and 50 columns.\n\nPull email addresses, phone numbers and URLs out of plain text.\n\n[Try the demo](https://logan-pierce-api-tools.pages.dev/devforge/) · [RapidAPI plans](https://rapidapi.com/GuhujoLihiy/api/devforge-contact-extraction-email-html-seo-and-csv-tools/pricing)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"rows\": [\n    {\n      \"sku\": \"012\",\n      \"item\": \"Book\"\n    },\n    {\n      \"sku\": \"013\",\n      \"item\": \"Pen\"\n    }\n  ],\n  \"delimiter\": \",\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"csv\": \"sku,item\\r\\n012,Book\\r\\n013,Pen\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Remove duplicate records",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "https://devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com/v1/data/deduplicate",
+              "protocol": "https",
+              "host": [
+                "devforge-contact-extraction-email-html-seo-and-csv-tools",
+                "p",
+                "rapidapi",
+                "com"
+              ],
+              "path": [
+                "v1",
+                "data",
+                "deduplicate"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-RapidAPI-Host",
+                "value": "devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com"
+              },
+              {
+                "key": "X-RapidAPI-Key",
+                "value": "{{rapidapi_key}}"
+              }
+            ],
+            "description": "First occurrence wins. Match by one key or all fields. Returns zero-based duplicate indices. Up to 100 rows.\n\nPull email addresses, phone numbers and URLs out of plain text.\n\n[Try the demo](https://logan-pierce-api-tools.pages.dev/devforge/) · [RapidAPI plans](https://rapidapi.com/GuhujoLihiy/api/devforge-contact-extraction-email-html-seo-and-csv-tools/pricing)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rows\": [\n    {\n      \"sku\": \"012\",\n      \"item\": \"Book\"\n    },\n    {\n      \"sku\": \"013\",\n      \"item\": \"Pen\"\n    },\n    {\n      \"sku\": \"012\",\n      \"item\": \"Second copy\"\n    }\n  ],\n  \"key\": \"sku\",\n  \"ignoreCase\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON response\", () => pm.response.to.be.json);",
+                  "pm.test(\"Response fields\", () => pm.expect(pm.response.json()).to.include.all.keys([\"success\",\"data\"]));",
+                  "pm.test(\"Operation succeeded\", () => pm.expect(pm.response.json().success).to.equal(true));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Sample response",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "https://devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com/v1/data/deduplicate",
+                  "protocol": "https",
+                  "host": [
+                    "devforge-contact-extraction-email-html-seo-and-csv-tools",
+                    "p",
+                    "rapidapi",
+                    "com"
+                  ],
+                  "path": [
+                    "v1",
+                    "data",
+                    "deduplicate"
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-RapidAPI-Host",
+                    "value": "devforge-contact-extraction-email-html-seo-and-csv-tools.p.rapidapi.com"
+                  },
+                  {
+                    "key": "X-RapidAPI-Key",
+                    "value": "{{rapidapi_key}}"
+                  }
+                ],
+                "description": "First occurrence wins. Match by one key or all fields. Returns zero-based duplicate indices. Up to 100 rows.\n\nPull email addresses, phone numbers and URLs out of plain text.\n\n[Try the demo](https://logan-pierce-api-tools.pages.dev/devforge/) · [RapidAPI plans](https://rapidapi.com/GuhujoLihiy/api/devforge-contact-extraction-email-html-seo-and-csv-tools/pricing)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"rows\": [\n    {\n      \"sku\": \"012\",\n      \"item\": \"Book\"\n    },\n    {\n      \"sku\": \"013\",\n      \"item\": \"Pen\"\n    },\n    {\n      \"sku\": \"012\",\n      \"item\": \"Second copy\"\n    }\n  ],\n  \"key\": \"sku\",\n  \"ignoreCase\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"rows\": [\n      {\n        \"sku\": \"012\",\n        \"item\": \"Book\"\n      },\n      {\n        \"sku\": \"013\",\n        \"item\": \"Pen\"\n      }\n    ],\n    \"duplicates\": [\n      {\n        \"index\": 2,\n        \"original\": 0\n      }\n    ]\n  }\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "name": "Read a GS1 batch label for stock intake with LotLens",
+  "nodes": [
+    {
+      "id": "908c58d6-5013-44e3-838a-e56f260db211",
+      "name": "Start manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        280
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "22169713-f977-4def-8a0c-5c1dffd016ce",
+      "name": "Edit sample",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        280
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"code\": \"(01)09506000134352(17)271231(10)ABC123(21)SN42\"\n}",
+        "options": {}
+      }
+    },
+    {
+      "id": "da228f8f-3365-4903-834d-6061e93fda3f",
+      "name": "Call LotLens",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        490,
+        280
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://lotlens-gs1-barcode-parser.p.rapidapi.com/v1/parse",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-RapidAPI-Host",
+              "value": "lotlens-gs1-barcode-parser.p.rapidapi.com"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "653ab218-bcb3-499b-8aa5-00592c72a059",
+      "name": "Prepare stock record",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        760,
+        280
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const r = $json;\nif (!(r.ok || r.success)) throw new Error('Unexpected API response');\nreturn { json: {gtin:r.data.gtin,lot:r.data.lot,expiry:r.data.expiry_date,expiryStatus:r.data.expiry_status,warnings:r.warnings} };"
+      }
+    },
+    {
+      "id": "b2f7451e-2a08-43cd-8c9e-862b9ae6fa7e",
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        -30
+      ],
+      "parameters": {
+        "width": 1060,
+        "height": 240,
+        "color": 4,
+        "content": "## Read a GS1 batch label for stock intake\n1. [Try the sample locally](https://logan-pierce-api-tools.pages.dev/lotlens/) or [check your RapidAPI plan](https://rapidapi.com/GuhujoLihiy/api/lotlens-gs1-barcode-parser/pricing).\n2. In **Call LotLens**, choose a Header Auth credential named **X-RapidAPI-Key** with your private key as its value. Never paste keys into Edit sample.\n3. Run manually. One live request uses quota. Keep the GTIN as text to preserve its leading zero. The expiry status depends on the run date."
+      }
+    }
+  ],
+  "connections": {
+    "Start manually": {
+      "main": [
+        [
+          {
+            "node": "Edit sample",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit sample": {
+      "main": [
+        [
+          {
+            "node": "Call LotLens",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call LotLens": {
+      "main": [
+        [
+          {
+            "node": "Prepare stock record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}
